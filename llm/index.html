@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Local LLM Can My PC Run? Free VRAM & Model Calculator (2026)</title>
+<meta name="description" content="Free calculator: enter your GPU, RAM and use case to see which local AI models (Gemma 4, Qwen 3.5, GPT-OSS, Llama) fit, how fast they run, and the exact Ollama, llama.cpp and LM Studio settings.">
+<link rel="canonical" href="https://codxel.github.io/tools/llm/"><link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="What local LLM can my PC run?"><meta property="og:description" content="Pick your GPU and RAM, get the best local model, speed estimate and runner settings.">
+</head><body>
+<header class="top"><a href="../">Free Tools</a><nav><a href="../llm/">Local LLM calculator</a><a href="../furniture/">Furniture quote calculator</a></nav></header>
+<main>
+<h1>What local LLM can my PC run?</h1>
+<p class="lead">Enter your graphics card (or Apple chip) and RAM. The calculator estimates memory and speed for 38 current open models and gives you copy-paste settings for Ollama, llama.cpp and LM Studio. Runs entirely in your browser.</p>
+
+<div class="card"><div class="grid">
+<div><label for="gpu">Graphics card / chip</label><select id="gpu"></select></div>
+<div><label for="ngpu">Number of identical GPUs</label><input id="ngpu" type="number" min="1" max="8" value="1"></div>
+<div><label for="ram">System RAM (GB)</label><input id="ram" type="number" min="4" max="1024" value="32"></div>
+<div><label for="ramtype">RAM type</label><select id="ramtype"></select></div>
+<div><label for="cores">CPU physical cores</label><input id="cores" type="number" min="1" max="128" value="8"></div>
+<div><label for="os">Operating system</label><select id="os"><option>Windows</option><option>Linux</option><option>macOS</option></select></div>
+<div><label for="use">Main use</label><select id="use"><option value="general">General chat &amp; writing</option><option value="coding">Coding</option><option value="reasoning">Reasoning &amp; math</option><option value="vision">Vision (images)</option><option value="docs">Documents &amp; RAG</option></select></div>
+<div><label for="ctx">Context length (tokens)</label><select id="ctx"><option>2048</option><option>4096</option><option>8192</option><option selected>16384</option><option>32768</option><option>65536</option><option>131072</option></select></div>
+<div><label for="kv">KV cache precision</label><select id="kv"><option value="1">f16</option><option value="0.53" selected>q8_0</option><option value="0.28">q4_0</option></select></div>
+<div><label for="minspeed">Minimum speed (tokens/s)</label><input id="minspeed" type="number" min="1" max="200" value="8"></div>
+<div><label for="spill">Allow spilling into system RAM?</label><select id="spill"><option>Yes</option><option>No</option></select></div>
+</div><p class="muted" id="seen"></p></div>
+
+<h2>Best models for your computer</h2>
+<div class="card" style="overflow:auto"><table><thead><tr><th>#</th><th>Model</th><th>Ollama tag</th><th>Quant</th><th>Runs on</th><th>Memory (GB)</th><th>Speed (tok/s)</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted" id="empty"></p><p class="muted">Click a row to see its settings. Speeds are estimates for one user (about ±25%).</p></div>
+
+<h2 id="settings-title">Settings</h2>
+<div class="card"><div class="tabs"><button data-t="ollama" class="on">Ollama</button><button data-t="llamacpp">llama.cpp</button><button data-t="lmstudio">LM Studio</button></div><pre id="cmd"></pre></div>
+
+<div class="cta"><h3 style="margin-top:0">Want the full private AI setup?</h3>
+<p>The <b>Private AI Kit</b> includes this planner as an editable Excel/Google Sheets file (add your own GPUs and models), an 8-page setup and privacy guide, a one-command Docker setup with Ollama + Open WebUI, and a script to chat with your PDFs offline.</p>
+<a class="btn" href="https://ustarez.gumroad.com/l/private-ai-kit">Get the Private AI Kit</a></div>
+
+<h2>How the estimate works</h2>
+<p><b>Memory</b> = model weights (parameters × bits per weight ÷ 8) + KV cache (grows with context length) + about 0.8 GB of runtime overhead. Q4_K_M uses about 4.85 bits per weight, Q8_0 about 8.5.</p>
+<p><b>Speed</b> = memory bandwidth ÷ bytes read per token. Mixture-of-experts (MoE) models only read their active parameters, so a 35B MoE with 3B active can be faster than a dense 9B model, even when part of it sits in system RAM.</p>
+<p><b>Apple Silicon</b> shares RAM with the GPU; macOS lets the GPU use roughly 65 to 75% of it by default, which the calculator assumes.</p>
+<h2>FAQ</h2>
+<p><b>How much VRAM do I need for a local LLM?</b> 8 GB runs 8B to 9B models at Q4 comfortably. 12 GB runs 12B to 14B. 16 GB runs 20B to 27B (27B at Q3). 24 GB runs 27B to 35B at Q4 to Q6 with long context.</p>
+<p><b>Can I run a local LLM without a GPU?</b> Yes. Small models (2B to 4B) and MoE models run at 5 to 15 tokens per second on a modern CPU with fast dual-channel RAM.</p>
+<p><b>Is it private?</b> Local models run on your machine and work offline. Avoid Ollama tags ending in ":cloud", which run on remote servers.</p>
+<p class="muted">Model list checked against the Ollama library, December 2026. Scores are an editorial guide to relative quality per use case.</p>
+</main>
+<footer>Free tools by Codxel · <a href="../">All tools</a></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
