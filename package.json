@@ -1,0 +1,18 @@
+{
+  "name": "datawise-calculators",
+  "version": "1.0.0",
+  "description": "Open-source browser calculators: local LLM hardware planner and custom furniture job pricing.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Codxel (https://github.com/Codxel)",
+  "repository": { "type": "git", "url": "https://github.com/Codxel/datawise-calculators.git" },
+  "homepage": "https://codxel.github.io/datawise-calculators/",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test",
+    "check": "node --check src/llm/planner.js && node --check src/furniture/pricing.js && node --test",
+    "screenshots": "node scripts/screenshots.mjs"
+  }
+}

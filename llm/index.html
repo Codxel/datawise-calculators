@@ -1,48 +1,146 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What Local LLM Can My PC Run? Free VRAM & Model Calculator (2026)</title>
-<meta name="description" content="Free calculator: enter your GPU, RAM and use case to see which local AI models (Gemma 4, Qwen 3.5, GPT-OSS, Llama) fit, how fast they run, and the exact Ollama, llama.cpp and LM Studio settings.">
-<link rel="canonical" href="https://codxel.github.io/tools/llm/"><link rel="stylesheet" href="../style.css">
-<meta property="og:title" content="What local LLM can my PC run?"><meta property="og:description" content="Pick your GPU and RAM, get the best local model, speed estimate and runner settings.">
-</head><body>
-<header class="top"><a href="../">Free Tools</a><nav><a href="../llm/">Local LLM calculator</a><a href="../furniture/">Furniture quote calculator</a></nav></header>
-<main>
-<h1>What local LLM can my PC run?</h1>
-<p class="lead">Enter your graphics card (or Apple chip) and RAM. The calculator estimates memory and speed for 38 current open models and gives you copy-paste settings for Ollama, llama.cpp and LM Studio. Runs entirely in your browser.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What local LLM can my PC run? Free VRAM and speed calculator | DataWise Calculators</title>
+  <meta name="description" content="Enter your GPU, RAM and use case to see which local AI models (Gemma 4, Qwen 3.5, GPT-OSS, Llama) fit, how fast they run, and the exact Ollama, llama.cpp and LM Studio settings.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/llm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What local LLM can my PC run?">
+  <meta property="og:description" content="Pick your GPU and RAM, get the best local model, a speed estimate and runner settings.">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/llm-planner.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span>DataWise Calculators</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Local LLM planner</a>
+        <a href="../furniture/">Job pricing</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="card"><div class="grid">
-<div><label for="gpu">Graphics card / chip</label><select id="gpu"></select></div>
-<div><label for="ngpu">Number of identical GPUs</label><input id="ngpu" type="number" min="1" max="8" value="1"></div>
-<div><label for="ram">System RAM (GB)</label><input id="ram" type="number" min="4" max="1024" value="32"></div>
-<div><label for="ramtype">RAM type</label><select id="ramtype"></select></div>
-<div><label for="cores">CPU physical cores</label><input id="cores" type="number" min="1" max="128" value="8"></div>
-<div><label for="os">Operating system</label><select id="os"><option>Windows</option><option>Linux</option><option>macOS</option></select></div>
-<div><label for="use">Main use</label><select id="use"><option value="general">General chat &amp; writing</option><option value="coding">Coding</option><option value="reasoning">Reasoning &amp; math</option><option value="vision">Vision (images)</option><option value="docs">Documents &amp; RAG</option></select></div>
-<div><label for="ctx">Context length (tokens)</label><select id="ctx"><option>2048</option><option>4096</option><option>8192</option><option selected>16384</option><option>32768</option><option>65536</option><option>131072</option></select></div>
-<div><label for="kv">KV cache precision</label><select id="kv"><option value="1">f16</option><option value="0.53" selected>q8_0</option><option value="0.28">q4_0</option></select></div>
-<div><label for="minspeed">Minimum speed (tokens/s)</label><input id="minspeed" type="number" min="1" max="200" value="8"></div>
-<div><label for="spill">Allow spilling into system RAM?</label><select id="spill"><option>Yes</option><option>No</option></select></div>
-</div><p class="muted" id="seen"></p></div>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">38 open models · 66 hardware profiles</span>
+      <h1>What local LLM can <span class="grad">your PC run?</span></h1>
+      <p class="lead">Describe your machine. The planner estimates memory and decoding speed for every model in the catalog, ranks the best fits for your use case, and writes the runner settings for you.</p>
+    </section>
 
-<h2>Best models for your computer</h2>
-<div class="card" style="overflow:auto"><table><thead><tr><th>#</th><th>Model</th><th>Ollama tag</th><th>Quant</th><th>Runs on</th><th>Memory (GB)</th><th>Speed (tok/s)</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="muted" id="empty"></p><p class="muted">Click a row to see its settings. Speeds are estimates for one user (about ±25%).</p></div>
+    <form class="card" id="planner-form" aria-label="Your hardware">
+      <p class="fieldset-title">Hardware</p>
+      <div class="grid">
+        <div class="field"><label for="gpu">Graphics card / chip</label><select id="gpu" name="gpu"></select></div>
+        <div class="field"><label for="gpuCount">Identical GPUs</label><input id="gpuCount" name="gpuCount" type="number" min="1" max="8" value="1"></div>
+        <div class="field"><label for="ramGB">System RAM (GB)</label><input id="ramGB" name="ramGB" type="number" min="4" max="1024" value="32"></div>
+        <div class="field"><label for="ramKit">RAM type</label><select id="ramKit" name="ramKit"></select></div>
+        <div class="field"><label for="cores">CPU physical cores</label><input id="cores" name="cores" type="number" min="1" max="128" value="8"></div>
+        <div class="field"><label for="os">Operating system</label>
+          <select id="os" name="os"><option>Windows</option><option>Linux</option><option>macOS</option></select></div>
+      </div>
+      <p class="fieldset-title">Workload</p>
+      <div class="grid">
+        <div class="field"><label for="useCase">Main use</label>
+          <select id="useCase" name="useCase">
+            <option value="general">General chat &amp; writing</option>
+            <option value="coding">Coding</option>
+            <option value="reasoning">Reasoning &amp; math</option>
+            <option value="vision">Vision (images)</option>
+            <option value="docs">Documents &amp; RAG</option>
+          </select></div>
+        <div class="field"><label for="context">Context length (tokens)</label>
+          <select id="context" name="context">
+            <option>2048</option><option>4096</option><option>8192</option><option selected>16384</option>
+            <option>32768</option><option>65536</option><option>131072</option>
+          </select></div>
+        <div class="field"><label for="kvPrecision">KV cache precision</label>
+          <select id="kvPrecision" name="kvPrecision"><option value="f16">f16</option><option value="q8_0" selected>q8_0</option><option value="q4_0">q4_0</option></select></div>
+        <div class="field"><label for="minSpeed">Minimum speed (tokens/s)</label><input id="minSpeed" name="minSpeed" type="number" min="1" max="200" value="8"></div>
+        <div class="field"><label for="allowSpill">Spill into system RAM</label>
+          <select id="allowSpill" name="allowSpill"><option value="yes">Allowed</option><option value="no">GPU only</option></select></div>
+      </div>
+    </form>
 
-<h2 id="settings-title">Settings</h2>
-<div class="card"><div class="tabs"><button data-t="ollama" class="on">Ollama</button><button data-t="llamacpp">llama.cpp</button><button data-t="lmstudio">LM Studio</button></div><pre id="cmd"></pre></div>
+    <div class="stats" style="margin-top:18px" aria-live="polite">
+      <div class="stat primary"><div class="label">Best match</div><div class="value" id="stat-best">-</div></div>
+      <div class="stat"><div class="label">Usable GPU memory</div><div class="value" id="stat-gpu">-</div></div>
+      <div class="stat"><div class="label">RAM available for spill</div><div class="value" id="stat-ram">-</div></div>
+      <div class="stat"><div class="label">Bandwidth GPU / RAM</div><div class="value" id="stat-bw">-</div></div>
+    </div>
 
-<div class="cta"><h3 style="margin-top:0">Want the full private AI setup?</h3>
-<p>The <b>Private AI Kit</b> includes this planner as an editable Excel/Google Sheets file (add your own GPUs and models), an 8-page setup and privacy guide, a one-command Docker setup with Ollama + Open WebUI, and a script to chat with your PDFs offline.</p>
-<a class="btn" href="https://ustarez.gumroad.com/l/private-ai-kit">Get the Private AI Kit</a></div>
+    <h2>Best models for your machine</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Model</th><th>Quant</th><th>Runs on</th><th>Memory</th><th class="num">Speed</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="empty" hidden>No model fits. Lower the context length, use a q4_0 KV cache, lower the minimum speed or allow spilling into RAM.</p>
+      <p class="muted">Select a row to see its settings. Speeds are single-user decoding estimates (about ±25%). The bar shows memory use against usable GPU memory.</p>
+    </div>
 
-<h2>How the estimate works</h2>
-<p><b>Memory</b> = model weights (parameters × bits per weight ÷ 8) + KV cache (grows with context length) + about 0.8 GB of runtime overhead. Q4_K_M uses about 4.85 bits per weight, Q8_0 about 8.5.</p>
-<p><b>Speed</b> = memory bandwidth ÷ bytes read per token. Mixture-of-experts (MoE) models only read their active parameters, so a 35B MoE with 3B active can be faster than a dense 9B model, even when part of it sits in system RAM.</p>
-<p><b>Apple Silicon</b> shares RAM with the GPU; macOS lets the GPU use roughly 65 to 75% of it by default, which the calculator assumes.</p>
-<h2>FAQ</h2>
-<p><b>How much VRAM do I need for a local LLM?</b> 8 GB runs 8B to 9B models at Q4 comfortably. 12 GB runs 12B to 14B. 16 GB runs 20B to 27B (27B at Q3). 24 GB runs 27B to 35B at Q4 to Q6 with long context.</p>
-<p><b>Can I run a local LLM without a GPU?</b> Yes. Small models (2B to 4B) and MoE models run at 5 to 15 tokens per second on a modern CPU with fast dual-channel RAM.</p>
-<p><b>Is it private?</b> Local models run on your machine and work offline. Avoid Ollama tags ending in ":cloud", which run on remote servers.</p>
-<p class="muted">Model list checked against the Ollama library, December 2026. Scores are an editorial guide to relative quality per use case.</p>
-</main>
-<footer>Free tools by Codxel · <a href="../">All tools</a></footer>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+    <h2 id="settings-title">Runner settings</h2>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Runner">
+        <button type="button" role="tab" data-runner="ollama" aria-selected="true">Ollama</button>
+        <button type="button" role="tab" data-runner="llamacpp" aria-selected="false">llama.cpp</button>
+        <button type="button" role="tab" data-runner="lmstudio" aria-selected="false">LM Studio</button>
+      </div>
+      <div class="code-block">
+        <pre id="config" role="tabpanel"></pre>
+        <button type="button" class="copy-btn" id="copy">Copy</button>
+      </div>
+    </div>
+
+    <h2>How the estimate works</h2>
+    <div class="grid-2">
+      <div class="card prose">
+        <h3>Memory</h3>
+        <p><span class="formula">weights + KV cache + 0.8 GB</span>, where weights = parameters × bits per weight ÷ 8. Q4_K_M averages 4.85 bits per weight and Q8_0 about 8.5. The KV cache grows linearly with context and shrinks with q8_0 or q4_0 precision.</p>
+        <p>The planner picks the highest-precision quant that fits fully on the GPU, then falls back to Q4_K_M or Q3_K_M split across GPU and system RAM.</p>
+      </div>
+      <div class="card prose">
+        <h3>Speed</h3>
+        <p>Decoding is memory-bandwidth bound: every token reads the active weights once. <span class="formula">tok/s ≈ bandwidth ÷ active bytes</span>, with 70% efficiency on GPUs and 60% on CPUs.</p>
+        <p>Mixture-of-experts models only read their active parameters, so a 35B MoE with 3B active can outrun a dense 9B model even when its experts live in system RAM.</p>
+      </div>
+    </div>
+
+    <h2>FAQ</h2>
+    <div class="prose">
+      <details><summary>How much VRAM do I need for a local LLM?</summary><p>8 GB runs 8B to 9B models at Q4 comfortably. 12 GB runs 12B to 14B. 16 GB runs 20B to 27B (27B at Q3). 24 GB runs 27B to 35B at Q4 to Q6 with long context.</p></details>
+      <details><summary>Can I run a local LLM without a GPU?</summary><p>Yes. Small models (2B to 4B) and MoE models reach 5 to 15 tokens per second on a modern CPU with fast dual-channel RAM.</p></details>
+      <details><summary>How does Apple Silicon work here?</summary><p>Unified memory is shared with the GPU. macOS lets the GPU use roughly 65 to 75% of it by default, which the planner assumes.</p></details>
+      <details><summary>Is it private?</summary><p>Local models run on your machine and work offline. Avoid Ollama tags ending in ":cloud", which run on remote servers. This page itself sends nothing anywhere.</p></details>
+    </div>
+
+    <aside class="callout">
+      <div>
+        <h3>Want the full private AI setup?</h3>
+        <p>The Private AI Kit adds this planner as an editable spreadsheet, a one-command Docker setup with Ollama and Open WebUI, and a script to chat with your PDFs offline.</p>
+      </div>
+      <a class="btn" href="https://ustarez.gumroad.com/l/private-ai-kit">Get the Private AI Kit</a>
+    </aside>
+
+    <p class="muted" style="margin-top:24px">Model list checked against the Ollama library, December 2026. Quality scores are an editorial guide to relative strength per use case.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>DataWise Calculators · MIT licensed</span>
+      <span><a href="https://github.com/Codxel/datawise-calculators/blob/main/src/llm/planner.js">View the planner source</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/llm/ui.js"></script>
+</body>
+</html>
