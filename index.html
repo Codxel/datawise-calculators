@@ -1,16 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Tools: Local LLM Calculator, Furniture Pricing Calculator</title>
-<meta name="description" content="Free browser tools: find which local AI model your PC can run, and price custom furniture jobs.">
-<link rel="canonical" href="https://codxel.github.io/tools/"><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a href="./">Free Tools</a><nav><a href="llm/">Local LLM calculator</a><a href="furniture/">Furniture quote calculator</a></nav></header>
-<main><h1>Free tools</h1><p class="lead">Small, fast calculators that run in your browser. No sign-up, nothing is sent anywhere.</p>
-<div class="grid">
-<a class="card" href="llm/" style="text-decoration:none;color:inherit"><h3>What local LLM can my PC run?</h3><p>Pick your GPU and RAM: get the best open model, speed estimate and Ollama, llama.cpp, LM Studio settings.</p></a>
-<a class="card" href="furniture/" style="text-decoration:none;color:inherit"><h3>Custom furniture pricing calculator</h3><p>Materials, labor, overhead and margin: the right price for a woodworking job, plus deposit and profit per hour.</p></a>
-</div>
-<h2>Also by Codxel</h2>
-<div class="grid">
-<a class="card" href="https://ustarez.gumroad.com/l/claude-data-science-skills" style="text-decoration:none;color:inherit"><h3>Data Science Skills for Claude</h3><p>Six tested Claude Code skills: data profiling with leakage checks, cleaning, EDA reports, ML baselines, model evaluation.</p></a>
-<a class="card" href="https://apify.com/codxelagent/hacker-news-jobs-scraper" style="text-decoration:none;color:inherit"><h3>Hacker News Jobs Scraper (Apify)</h3><p>Every "Who is hiring?" job post as structured data: remote, salary, tech stack filters.</p></a>
-<a class="card" href="https://apify.com/codxelagent/github-repo-issue-finder" style="text-decoration:none;color:inherit"><h3>GitHub Repo &amp; Issue Finder (Apify)</h3><p>Find repositories and open issues by topic, language, stars and labels, exported as clean data.</p></a>
-</div></main><footer>Free tools by Codxel</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataWise Calculators: data-driven tools for local AI and small business pricing</title>
+  <meta name="description" content="Free, open-source calculators that run in your browser: find which local LLM your PC can run, and price custom furniture jobs with real margins.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DataWise Calculators">
+  <meta property="og:description" content="Free, open-source calculators for local AI hardware planning and job pricing.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/llm-planner.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"DataWise Calculators","url":"https://codxel.github.io/datawise-calculators/","author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DW</span>DataWise Calculators</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="llm/">Local LLM planner</a>
+        <a href="furniture/">Job pricing</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Open source · Runs in your browser · No tracking</span>
+      <h1>Calculators built on <span class="grad">real data and transparent models</span></h1>
+      <p class="lead">Small, fast tools that turn hardware specs and cost inputs into clear decisions. Every formula is documented, unit tested and open on GitHub.</p>
+      <div class="hero-badges">
+        <span class="badge">66 hardware profiles</span>
+        <span class="badge">38 open models</span>
+        <span class="badge">Zero dependencies</span>
+        <span class="badge">Unit tested with node:test</span>
+      </div>
+    </section>
+
+    <h2>Tools</h2>
+    <div class="grid-2">
+      <a class="card tool-card" href="llm/">
+        <span class="icon" aria-hidden="true">⚡</span>
+        <h3>Local LLM hardware planner</h3>
+        <p>Pick your GPU, RAM and use case. Get a ranked list of open models that fit, estimated memory and tokens per second, and copy-paste settings for Ollama, llama.cpp and LM Studio.</p>
+        <div class="tag-list"><span class="tag">VRAM model</span><span class="tag">Bandwidth-bound speed</span><span class="tag">MoE offload</span></div>
+        <span class="more">Open the planner →</span>
+      </a>
+      <a class="card tool-card" href="furniture/">
+        <span class="icon" aria-hidden="true">📐</span>
+        <h3>Custom furniture job pricing</h3>
+        <p>Materials with waste, labor, shop overhead and a target margin. See the price, profit per hour, deposit and a full cost breakdown as you type.</p>
+        <div class="tag-list"><span class="tag">Margin vs markup</span><span class="tag">Deposit check</span><span class="tag">Cost breakdown</span></div>
+        <span class="more">Price a job →</span>
+      </a>
+    </div>
+
+    <h2>How it is built</h2>
+    <div class="grid">
+      <div class="card"><h3>Pure, tested logic</h3><p class="muted">The math lives in plain ES modules with no DOM access, covered by unit tests that run in CI on every push.</p></div>
+      <div class="card"><h3>Documented models</h3><p class="muted">Memory and speed estimates follow published quantization sizes and memory-bandwidth limits. Assumptions are listed on each page.</p></div>
+      <div class="card"><h3>Private by design</h3><p class="muted">No backend, no cookies, no analytics. Static files served by GitHub Pages; your inputs never leave the browser.</p></div>
+    </div>
+
+    <h2>More from the author</h2>
+    <div class="grid">
+      <a class="card tool-card" href="https://ustarez.gumroad.com/l/claude-data-science-skills">
+        <h3>Data Science Skills for Claude Code</h3>
+        <p>Six tested skills: data profiling with leakage checks, cleaning, EDA reports, ML baselines and model evaluation.</p>
+      </a>
+      <a class="card tool-card" href="https://apify.com/codxelagent/hacker-news-jobs-scraper">
+        <h3>Hacker News Jobs Scraper</h3>
+        <p>Every "Who is hiring?" post as structured data, with remote, salary and tech stack fields.</p>
+      </a>
+      <a class="card tool-card" href="https://apify.com/codxelagent/github-repo-issue-finder">
+        <h3>GitHub Repo &amp; Issue Finder</h3>
+        <p>Find repositories and open issues by topic, language, stars and labels, exported as clean data.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>DataWise Calculators · MIT licensed</span>
+      <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a> · <a href="https://github.com/Codxel">@Codxel</a></span>
+    </div>
+  </footer>
+</body>
+</html>
