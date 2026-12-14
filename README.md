@@ -5,7 +5,7 @@
 **Open-source browser calculators built on real data and transparent models.**
 
 [![CI](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f6b52.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-0ea5a4.svg)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-ES%20modules-f7df1e.svg)
 
@@ -64,6 +64,7 @@ Prices are set from a target **margin** rather than a markup (`price = cost / (1
 ├── furniture/index.html     # Furniture pricing page
 ├── assets/
 │   ├── main.css             # Design tokens, layout and components (light/dark)
+│   ├── fonts/               # Self-hosted Archivo variable font (SIL OFL 1.1)
 │   └── favicon.svg
 ├── src/
 │   ├── llm/
@@ -73,6 +74,7 @@ Prices are set from a target **margin** rather than a markup (`price = cost / (1
 │   ├── furniture/
 │   │   ├── pricing.js       # Pure pricing logic
 │   │   └── ui.js            # DOM bindings
+│   ├── home/readout.js      # Live planner readout on the landing page
 │   └── shared/dom.js        # Escaping, currency formatting, clipboard
 ├── tests/                   # node:test unit tests
 ├── scripts/
