@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU and GPU bottleneck calculator for gaming | DataWise Calculators</title>
+  <meta name="description" content="Check whether your CPU or graphics card holds your gaming PC back at 1080p, 1440p and 4K, how much performance goes unused, and which upgrade removes the limit.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/bottleneck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CPU and GPU bottleneck calculator">
+  <meta property="og:description" content="Which part limits your frame rate at 1080p, 1440p and 4K, and the upgrade that fixes it.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/bottleneck/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CPU and GPU bottleneck calculator","url":"https://codxel.github.io/datawise-calculators/bottleneck/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Based on public review averages · December 2026</span>
+      <h1>Is your CPU or your GPU <span class="grad">holding the frame rate back?</span></h1>
+      <p class="lead">Pick your processor and graphics card. See which part limits games at each resolution, how much of the faster part sits idle, and the smallest upgrade that balances the pair.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="bn-form" aria-label="Your PC">
+        <div class="grid">
+          <div class="field"><label for="cpu">Processor (CPU)</label><select id="cpu"></select></div>
+          <div class="field"><label for="gpu">Graphics card (GPU)</label><select id="gpu"></select></div>
+          <div class="field"><label for="resolution">Resolution you play at</label><select id="resolution"></select></div>
+          <div class="field"><label for="workload">Games you play</label><select id="workload"></select></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Balance">
+        <p class="verdict" id="bn-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Limited by</div><div class="value" id="limiter">-</div></div>
+          <div class="stat"><div class="label">Faster part left unused</div><div class="value" id="unused">-</div></div>
+        </div>
+        <div class="table-wrap" style="margin-top:16px">
+          <table class="result-table">
+            <thead><tr><th>Resolution</th><th>Limited by</th><th class="num">Unused</th><th>Balance</th></tr></thead>
+            <tbody id="bn-rows"></tbody>
+          </table>
+        </div>
+        <p class="section-note" id="bn-upgrade"></p>
+      </section>
+    </div>
+
+    <h2>How to read it</h2>
+    <div class="grid">
+      <div class="card prose"><h3>The model</h3><p>Each part gets a frame-rate capacity from review averages: the CPU at 1080p with a top card, the GPU scaled to your resolution. The game runs at the lower one. The gap is the share of the faster part that waits.</p></div>
+      <div class="card prose"><h3>Some bottleneck is normal</h3><p>Every PC is limited by something. Under 10% is balanced. A GPU limit is usually what you want, because it means the expensive card is fully used.</p></div>
+      <div class="card prose"><h3>Resolution moves the limit</h3><p>Higher resolutions load the GPU and barely change the CPU's work, so a CPU limit at 1080p often disappears at 4K.</p></div>
+      <div class="card prose"><h3>An estimate, not a benchmark</h3><p>Real results vary by game, settings, memory and drivers by about ±10%. Check reviews of the specific games you play before you spend.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/pc/bottleneck-ui.js"></script>
+</body>
+</html>

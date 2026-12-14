@@ -1,0 +1,32 @@
+<!--meta {
+ "title": "Calculadoras gratis en español: deudas, margen, tarifa freelance | DataWise",
+ "description": "Calculadoras gratis que funcionan en tu navegador: pagar deudas, margen de ganancia y markup, tarifa por hora freelance y sueldo neto. O escribe cualquier cuenta.",
+ "ogTitle": "Calculadoras DataWise en español",
+ "ogDescription": "Un buscador para todas las calculadoras, y para cualquier cuenta que escribas.",
+ "scripts": ["src/site/search.js"]
+} -->
+    <section class="finder" aria-labelledby="finder-title">
+      <h1 id="finder-title">Todas las calculadoras, con la fórmula a la vista.</h1>
+      <p class="lead">Busca una calculadora o escribe una cuenta como <button type="button" class="example" data-q="15% de 240">15% de 240</button> o <button type="button" class="example" data-q="1500 + 13%">1500 + 13%</button> y ve el resultado aquí mismo.</p>
+      <form class="finder-box" role="search" action="#" id="finder-form">
+        <label class="visually-hidden" for="q">Busca calculadoras o escribe una cuenta</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Prueba “deudas”, “margen”, “sueldo” o 2^10 × 3" aria-describedby="finder-status">
+      </form>
+      <output class="calc-result" id="calc-result" for="q" hidden><span class="calc-eq">=</span> <span id="calc-value"></span></output>
+      <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
+      <p class="finder-status" id="finder-status" aria-live="polite"></p>
+    </section>
+
+    <div class="catalog" id="catalog">
+{{catalog}}
+    </div>
+    <p class="empty-note" id="empty-note" hidden>Todavía no hay una calculadora para eso. <a href="https://github.com/Codxel/datawise-calculators/issues/new">Pídela en GitHub</a>.</p>
+
+    <h2 class="section-head">Cómo se calculan los números</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Precio desde un margen objetivo</span><span class="eq">costo ÷ (1 − margen)</span></div>
+      <div class="formula-line"><span class="what">Markup equivalente</span><span class="eq">margen ÷ (1 − margen)</span></div>
+      <div class="formula-line"><span class="what">Interés de una deuda cada mes</span><span class="eq">saldo × tasa anual ÷ 12</span></div>
+      <div class="formula-line"><span class="what">Tarifa por hora freelance</span><span class="eq">(ingreso ÷ (1 − impuesto) + gastos) ÷ (1 − comisión) ÷ horas facturables</span></div>
+    </div>
+    <p class="method-note">Los cálculos son JavaScript simple, separados de la página y con pruebas automáticas. Nada de lo que escribes sale de tu navegador: no hay servidor, ni cookies, ni analítica. <a href="https://github.com/Codxel/datawise-calculators">Mira el código en GitHub</a>.</p>

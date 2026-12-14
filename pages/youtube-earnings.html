@@ -1,0 +1,41 @@
+<!--meta {
+ "title": "YouTube money calculator: earnings by views and niche | DataWise Calculators",
+ "description": "Estimate how much a YouTube channel earns per month and per year from long-form and Shorts views, using typical 2026 RPM ranges by niche. Formulas and sources explained.",
+ "ogTitle": "YouTube earnings calculator",
+ "ogDescription": "Monthly and yearly AdSense earnings from views, niche and Shorts.",
+ "scripts": ["src/creator/youtube-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Typical RPM ranges by niche · 2025 to 2026 creator reports</span>
+      <h1>How much does a YouTube channel <span class="grad">make from its views?</span></h1>
+      <p class="lead">Pick a niche and enter monthly views. You get a low-to-high range of ad revenue for long videos and Shorts, after YouTube's share.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="yt-form" aria-label="Channel">
+        <div class="grid">
+          <div class="field"><label for="niche">Channel niche</label><select id="niche"></select></div>
+          <div class="field"><label for="monthlyViews">Long-form views per month</label><input id="monthlyViews" type="number" min="0" step="1000" value="100000"></div>
+          <div class="field"><label for="rpmLow">RPM low ($)</label><input id="rpmLow" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="rpmHigh">RPM high ($)</label><input id="rpmHigh" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="shortsViews">Shorts views per month</label><input id="shortsViews" type="number" min="0" step="10000" value="500000"></div>
+        </div>
+        <p class="section-note">The RPM fields fill in from the niche; change them if you know your own from YouTube Studio.</p>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Earnings">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Per month</div><div class="value" id="monthly">-</div></div>
+          <div class="stat"><div class="label">Per year</div><div class="value" id="yearly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="yt-rows"></tbody></table>
+        <p class="section-note">To join the YouTube Partner Program you need 1,000 subscribers plus 4,000 public watch hours in a year, or 10 million Shorts views in 90 days.</p>
+      </section>
+    </div>
+
+    <h2>How it is estimated</h2>
+    <div class="grid">
+      <div class="card prose"><h3>RPM, not CPM</h3><p>RPM is what you earn per 1,000 views after YouTube keeps 45% of long-form ad revenue. It counts views without ads, so it is lower than the CPM advertisers pay.</p></div>
+      <div class="card prose"><h3>The formula</h3><p><span class="formula">earnings = views ÷ 1,000 × RPM</span> for long videos plus the same for Shorts, at their much lower RPM ($0.03 to $0.08).</p></div>
+      <div class="card prose"><h3>Why the range is wide</h3><p>Audience country matters most: US, UK and Australian viewers pay several times more than others. Q4 pays more than January, and videos over 8 minutes can carry mid-roll ads.</p></div>
+      <div class="card prose"><h3>Beyond ads</h3><p>Sponsorships, affiliate links and your own products often earn more than AdSense. Price a sponsored post with the <a href="{{root}}cpm/">CPM calculator</a>.</p></div>
+    </div>

@@ -1,0 +1,66 @@
+<!--meta {
+ "title": "Custom furniture pricing calculator: price a woodworking job | DataWise Calculators",
+ "description": "Free calculator to price custom furniture and cabinet jobs: materials with waste, labor, shop overhead and target margin. See your price, profit, deposit and profit per hour.",
+ "ogTitle": "Custom furniture pricing calculator",
+ "ogDescription": "Price woodworking jobs with real margins, overhead and deposits.",
+ "image": "docs/screenshots/furniture-pricing.png",
+ "scripts": [
+  "src/furniture/ui.js"
+ ]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Margin-based pricing</span>
+      <h1>Price custom furniture <span class="grad">without guessing</span></h1>
+      <p class="lead">Cover materials, every hour of work, shop overhead and the profit you want. Change any number and the quote updates instantly.</p>
+    </section>
+
+    <div class="grid-2">
+      <form class="card" id="pricing-form" aria-label="Job inputs">
+        <p class="fieldset-title">Materials</p>
+        <div class="grid">
+          <div class="field"><label for="sheets">Sheets of plywood / MDF</label><input id="sheets" type="number" value="3" min="0" step="0.5"></div>
+          <div class="field"><label for="sheetPrice">Price per sheet ($)</label><input id="sheetPrice" type="number" value="80" min="0"></div>
+          <div class="field"><label for="boards">Boards / moldings</label><input id="boards" type="number" value="6" min="0"></div>
+          <div class="field"><label for="boardPrice">Price per board ($)</label><input id="boardPrice" type="number" value="14" min="0"></div>
+          <div class="field"><label for="hardware">Hardware, finish, supplies ($)</label><input id="hardware" type="number" value="110" min="0"></div>
+          <div class="field"><label for="wastePct">Waste allowance (%)</label><input id="wastePct" type="number" value="15" min="0" max="100"></div>
+          <div class="field"><label for="outside">Outside services ($)</label><input id="outside" type="number" value="40" min="0"></div>
+        </div>
+        <p class="fieldset-title">Labor, overhead and terms</p>
+        <div class="grid">
+          <div class="field"><label for="hours">Total hours</label><input id="hours" type="number" value="18" min="0" step="0.5"></div>
+          <div class="field"><label for="rate">Labor rate ($/hour)</label><input id="rate" type="number" value="45" min="0"></div>
+          <div class="field"><label for="overheadPerHour">Overhead per hour ($)</label><input id="overheadPerHour" type="number" value="15" min="0"></div>
+          <div class="field"><label for="marginPct">Target margin (%)</label><input id="marginPct" type="number" value="30" min="0" max="90"></div>
+          <div class="field"><label for="taxPct">Sales tax (%)</label><input id="taxPct" type="number" value="0" min="0"></div>
+          <div class="field"><label for="depositPct">Deposit (%)</label><input id="depositPct" type="number" value="50" min="0" max="100"></div>
+        </div>
+      </form>
+
+      <section class="card" aria-live="polite" aria-label="Quote">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Price before tax</div><div class="value" id="price">-</div></div>
+          <div class="stat"><div class="label">Profit</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Profit per labor hour</div><div class="value" id="profitPerHour">-</div></div>
+          <div class="stat"><div class="label">Equivalent markup</div><div class="value" id="markup">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="breakdown"></tbody></table>
+        <p class="alert" id="deposit-alert" hidden>The deposit does not cover materials and outside services. Consider raising it.</p>
+      </section>
+    </div>
+
+    <h2>How to price custom furniture</h2>
+    <div class="grid">
+      <div class="card prose"><h3>1. Materials with waste</h3><p>Add 10 to 20% for offcuts, defects and mistakes. If leftovers rarely get reused, charge for whole sheets.</p></div>
+      <div class="card prose"><h3>2. Every hour of labor</h3><p>Design, customer meetings, material pickup, milling, assembly, sanding, finishing and installation all count.</p></div>
+      <div class="card prose"><h3>3. Overhead per hour</h3><p>Divide monthly rent, power, tool wear, insurance and software by the hours you actually bill each month.</p></div>
+      <div class="card prose"><h3>4. Margin, not markup</h3><p>A 30% margin means <span class="formula">price = cost ÷ 0.70</span>. A 30% markup only gives a 23% margin.</p></div>
+    </div>
+
+    <aside class="callout">
+      <div>
+        <h3>Quote every job in minutes</h3>
+        <p>The full spreadsheet turns a cut list into exact sheet and board usage, builds a shopping list, warns when a discount kills your margin and prints a clean customer quote.</p>
+      </div>
+      <a class="btn" href="https://ustarez.gumroad.com/l/furniture-quote-calculator">Get the quote template</a>
+    </aside>

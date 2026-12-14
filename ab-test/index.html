@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A/B test significance and sample size calculator | DataWise Calculators</title>
+  <meta name="description" content="Check whether your A/B test result is statistically significant (p-value, confidence interval, lift) and how many visitors you need before you start. Formulas shown.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/ab-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A/B test significance and sample size calculator">
+  <meta property="og:description" content="Is the winner real? p-value, lift and confidence interval, plus the sample size you need.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/ab-test/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"A/B test significance and sample size calculator","url":"https://codxel.github.io/datawise-calculators/ab-test/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Two-proportion z-test · normal approximation</span>
+      <h1>Is your A/B test winner real, <span class="grad">or just noise?</span></h1>
+      <p class="lead">Enter visitors and conversions for each version to get the lift, the p-value and a confidence interval. Planning a test instead? The second calculator tells you how many visitors you need.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="sig-form" aria-label="Test results">
+        <p class="fieldset-title">Results so far</p>
+        <div class="grid">
+          <div class="field"><label for="visitorsA">Visitors, A (control)</label><input id="visitorsA" type="number" min="0" value="10000"></div>
+          <div class="field"><label for="conversionsA">Conversions, A</label><input id="conversionsA" type="number" min="0" value="300"></div>
+          <div class="field"><label for="visitorsB">Visitors, B (variant)</label><input id="visitorsB" type="number" min="0" value="10000"></div>
+          <div class="field"><label for="conversionsB">Conversions, B</label><input id="conversionsB" type="number" min="0" value="360"></div>
+          <div class="field"><label for="confidence">Confidence level</label>
+            <select id="confidence"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Significance">
+        <p class="verdict" id="sig-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Relative lift</div><div class="value" id="lift">-</div></div>
+          <div class="stat"><div class="label">p-value</div><div class="value" id="pvalue">-</div></div>
+          <div class="stat"><div class="label">Rate A</div><div class="value" id="rateA">-</div></div>
+          <div class="stat"><div class="label">Rate B</div><div class="value" id="rateB">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="sig-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2 id="sample-size">Sample size before you start</h2>
+    <div class="calc-layout">
+      <form class="card" id="size-form" aria-label="Test plan">
+        <div class="grid">
+          <div class="field"><label for="baselinePct">Current conversion rate (%)</label><input id="baselinePct" type="number" min="0" step="0.1" value="3"></div>
+          <div class="field"><label for="liftPct">Smallest lift worth detecting (%)</label><input id="liftPct" type="number" step="1" value="10"><span class="hint">Relative: 10 means 3% becomes 3.3%</span></div>
+          <div class="field"><label for="sizeConfidence">Confidence level</label>
+            <select id="sizeConfidence"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+          <div class="field"><label for="power">Statistical power</label>
+            <select id="power"><option value="80" selected>80%</option><option value="90">90%</option></select></div>
+          <div class="field"><label for="variants">Versions, including control</label><input id="variants" type="number" min="2" max="10" value="2"></div>
+          <div class="field"><label for="dailyVisitors">Visitors per day (optional)</label><input id="dailyVisitors" type="number" min="0" value="2000"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Sample size">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Visitors per version</div><div class="value" id="perVariant">-</div></div>
+          <div class="stat"><div class="label">Total visitors</div><div class="value" id="total">-</div></div>
+          <div class="stat"><div class="label">Days to run</div><div class="value" id="days">-</div></div>
+        </div>
+        <p class="section-note" id="size-note"></p>
+      </section>
+    </div>
+
+    <h2>The math</h2>
+    <div class="grid">
+      <div class="card prose"><h3>z-test</h3><p><span class="formula">z = (p<sub>B</sub> − p<sub>A</sub>) ÷ √(p̂(1 − p̂)(1/n<sub>A</sub> + 1/n<sub>B</sub>))</span> with the pooled rate p̂. The two-sided p-value is the chance of a gap this large if the versions were equal.</p></div>
+      <div class="card prose"><h3>Confidence interval</h3><p>The difference ± z<sub>crit</sub> × √(p<sub>A</sub>(1 − p<sub>A</sub>)/n<sub>A</sub> + p<sub>B</sub>(1 − p<sub>B</sub>)/n<sub>B</sub>). If it crosses zero, the test has not shown a difference.</p></div>
+      <div class="card prose"><h3>Sample size</h3><p><span class="formula">n = (z<sub>α/2</sub>√(2p̄(1 − p̄)) + z<sub>β</sub>√(p₁(1 − p₁) + p₂(1 − p₂)))² ÷ (p₂ − p₁)²</span> visitors per version.</p></div>
+      <div class="card prose"><h3>Do not peek and stop</h3><p>Decide the sample size first and stop only when you reach it. Stopping the moment a test looks significant inflates false winners. Run whole weeks so weekday and weekend traffic are both in.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/stats/ab-ui.js"></script>
+</body>
+</html>

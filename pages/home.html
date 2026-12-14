@@ -1,0 +1,72 @@
+<!--meta {
+ "title": "DataWise Calculators: free online calculators with the math shown",
+ "description": "Free calculators that run in your browser: AI API cost, local LLM, PC bottleneck and PSU, A/B tests, debt payoff, profit margin, freelance rate, seller fees, CPM and YouTube earnings. Or type any sum.",
+ "ogTitle": "DataWise Calculators",
+ "ogDescription": "One search box for every calculator, and for any sum you type.",
+ "scripts": ["src/site/search.js", "src/home/readout.js"]
+} -->
+    <section class="finder" aria-labelledby="finder-title">
+      <h1 id="finder-title">Every calculator you need, with the math shown.</h1>
+      <p class="lead">Search the calculators, or type a sum like <button type="button" class="example" data-q="15% of 240">15% of 240</button> or <button type="button" class="example" data-q="(1200 - 950) / 950 * 100">(1200 − 950) / 950 × 100</button> and get the answer right here.</p>
+      <form class="finder-box" role="search" action="#" id="finder-form">
+        <label class="visually-hidden" for="q">Search calculators or type a calculation</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “debt”, “gpu”, “margin” or 2^10 × 3" aria-describedby="finder-status">
+      </form>
+      <output class="calc-result" id="calc-result" for="q" hidden><span class="calc-eq">=</span> <span id="calc-value"></span></output>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      <p class="finder-status" id="finder-status" aria-live="polite"></p>
+    </section>
+
+    <div class="catalog" id="catalog">
+{{catalog}}
+    </div>
+    <p class="empty-note" id="empty-note" hidden>No calculator matches that yet. <a href="https://github.com/Codxel/datawise-calculators/issues/new">Ask for one on GitHub</a>.</p>
+
+    <section class="featured" aria-labelledby="ro-title">
+      <div class="featured-copy">
+        <h2 class="section-head">Live from the LLM planner</h2>
+        <p class="lead">Every calculator here uses documented formulas that run in your browser. This one ranks open AI models for a graphics card, using the same code as the <a href="llm/">full planner</a>.</p>
+      </div>
+      <section class="readout">
+        <h2 id="ro-title">Best local AI model for your graphics card</h2>
+        <div class="controls">
+          <div class="field"><label for="ro-gpu">Graphics card</label><select id="ro-gpu"><option>NVIDIA RTX 5080</option></select></div>
+          <div class="field"><label for="ro-use">Main use</label>
+            <select id="ro-use">
+              <option value="general">Chat and writing</option>
+              <option value="coding" selected>Coding</option>
+              <option value="reasoning">Reasoning</option>
+              <option value="docs">Documents</option>
+            </select>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <p class="readout-model" id="ro-model">Qwen3.8 27B</p>
+          <p class="readout-sub" id="ro-sub">Q3_K_M quantization, runs fully on the GPU</p>
+          <div class="readings">
+            <span class="k">Graphics memory used</span><span class="v" id="ro-mem">14.5 of 15.2 GB</span>
+            <div class="fit-bar" aria-hidden="true"><span id="ro-bar" style="width:95.4%"></span></div>
+            <span class="k">Estimated speed</span><span class="v" id="ro-speed">about 51 tokens/s</span>
+          </div>
+        </div>
+        <p class="note">Assumes 32 GB of DDR5 RAM, a 16K token context and Windows. Speeds are estimates within about 25%. <a href="llm/">Change any of these in the full planner</a>.</p>
+      </section>
+    </section>
+
+    <h2 class="section-head">How the numbers are worked out</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Monthly AI API cost</span><span class="eq">requests × (input tokens × input price + output tokens × output price) ÷ 1M</span></div>
+      <div class="formula-line"><span class="what">A/B test p-value</span><span class="eq">two-proportion z-test, z = (p<sub>B</sub> − p<sub>A</sub>) ÷ pooled SE</span></div>
+      <div class="formula-line"><span class="what">Price from a target margin</span><span class="eq">cost ÷ (1 − margin)</span></div>
+      <div class="formula-line"><span class="what">Debt interest each month</span><span class="eq">balance × APR ÷ 12</span></div>
+      <div class="formula-line"><span class="what">Power supply size</span><span class="eq">peak load ÷ 0.7, rounded up to a standard size</span></div>
+      <div class="formula-line"><span class="what">Freelance hourly rate</span><span class="eq">(income ÷ (1 − tax) + costs) ÷ (1 − fee) ÷ billable hours</span></div>
+    </div>
+    <p class="method-note">The calculation code is plain JavaScript with no page logic mixed in, covered by unit tests that run on every change. Nothing you type leaves your browser: there is no backend, no cookies and no analytics. <a href="https://github.com/Codxel/datawise-calculators">Read the source on GitHub</a>.</p>
+
+    <h2 class="section-head">Also by the author</h2>
+    <ul class="more-list">
+      <li><a href="https://ustarez.gumroad.com/l/debt-payoff-planner">Debt Payoff Planner</a><p>A spreadsheet that tracks every payment, compares snowball and avalanche, and charts your debt-free date.</p></li>
+      <li><a href="https://ustarez.gumroad.com/l/claude-data-science-skills">Data Science Skills for Claude Code</a><p>Six tested skills for data profiling with leakage checks, cleaning, EDA reports, ML baselines and model evaluation.</p></li>
+      <li><a href="https://apify.com/codxelagent/hacker-news-jobs-scraper">Hacker News Jobs Scraper</a><p>Every "Who is hiring?" post as structured data, with remote, salary and tech stack fields.</p></li>
+    </ul>

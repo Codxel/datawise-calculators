@@ -3,46 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DataWise Calculators: check the fit before you spend</title>
-  <meta name="description" content="Free, open-source calculators that run in your browser: find which local LLM your GPU can run, and price custom furniture jobs with real margins.">
+  <title>DataWise Calculators: free online calculators with the math shown</title>
+  <meta name="description" content="Free calculators that run in your browser: AI API cost, local LLM, PC bottleneck and PSU, A/B tests, debt payoff, profit margin, freelance rate, seller fees, CPM and YouTube earnings. Or type any sum.">
   <link rel="canonical" href="https://codxel.github.io/datawise-calculators/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DataWise Calculators">
-  <meta property="og:description" content="Free, open-source calculators for local AI hardware planning and job pricing.">
+  <meta property="og:description" content="One search box for every calculator, and for any sum you type.">
   <meta property="og:url" content="https://codxel.github.io/datawise-calculators/">
   <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
   <meta name="theme-color" content="#14261f">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/main.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","name":"DataWise Calculators","url":"https://codxel.github.io/datawise-calculators/","author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}
-  </script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DataWise Calculators","url":"https://codxel.github.io/datawise-calculators/","inLanguage":"en","author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="llm/">Local LLM planner</a>
-        <a href="furniture/">Job pricing</a>
+        <a href="./" aria-current="page">All calculators</a>
+        <a href="./es/" lang="es" hreflang="es">Español</a>
         <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="home-hero">
-      <div>
-        <h1>Check the fit before you spend.</h1>
-        <p class="lead">Free calculators built by a data scientist. Pick your hardware or enter your job costs and get a clear answer, worked out with documented formulas that run entirely in your browser.</p>
-        <div class="actions">
-          <a class="btn" href="llm/">Open the LLM planner</a>
-          <a class="btn secondary" href="furniture/">Price a furniture job</a>
-        </div>
-      </div>
+<section class="finder" aria-labelledby="finder-title">
+      <h1 id="finder-title">Every calculator you need, with the math shown.</h1>
+      <p class="lead">Search the calculators, or type a sum like <button type="button" class="example" data-q="15% of 240">15% of 240</button> or <button type="button" class="example" data-q="(1200 - 950) / 950 * 100">(1200 − 950) / 950 × 100</button> and get the answer right here.</p>
+      <form class="finder-box" role="search" action="#" id="finder-form">
+        <label class="visually-hidden" for="q">Search calculators or type a calculation</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “debt”, “gpu”, “margin” or 2^10 × 3" aria-describedby="finder-status">
+      </form>
+      <output class="calc-result" id="calc-result" for="q" hidden><span class="calc-eq">=</span> <span id="calc-value"></span></output>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      <p class="finder-status" id="finder-status" aria-live="polite"></p>
+    </section>
 
-      <section class="readout" aria-labelledby="ro-title">
+    <div class="catalog" id="catalog">
+    <section class="catalog-group" data-category="ai">
+      <h3>AI and hardware</h3>
+      <ul>
+        <li class="catalog-item" data-id="llm" data-lang="en" data-search="which local llm can my pc run? local llm planner vram gpu ollama llama local ai model memory tokens per second ai and hardware ia y hardware">
+          <a href="./llm/">Which local LLM can my PC run?</a>
+          <p>Ranks 38 open models for your GPU and RAM, with speed estimates and Ollama, llama.cpp and LM Studio settings.</p>
+        </li>
+        <li class="catalog-item" data-id="ai-cost" data-lang="en" data-search="ai api cost calculator and token counter ai api cost vs local llm token counter openai anthropic claude gpt gemini price pricing api cost tokens ai and hardware ia y hardware">
+          <a href="./ai-cost/">AI API cost calculator and token counter</a>
+          <p>Monthly cost of Claude, GPT, Gemini and DeepSeek for your workload, and when a local GPU pays for itself.</p>
+        </li>
+        <li class="catalog-item" data-id="bottleneck" data-lang="en" data-search="cpu and gpu bottleneck calculator bottleneck check cpu gpu bottleneck pc build gaming fps graphics card processor ai and hardware ia y hardware">
+          <a href="./bottleneck/">CPU and GPU bottleneck calculator</a>
+          <p>See which part limits your frame rate at 1080p, 1440p and 4K, and what upgrade would balance it.</p>
+        </li>
+        <li class="catalog-item" data-id="psu" data-lang="en" data-search="power supply (psu) wattage and electricity cost calculator psu and power cost psu power supply wattage watts electricity cost pc power consumption kwh ai and hardware ia y hardware">
+          <a href="./psu/">Power supply (PSU) wattage and electricity cost calculator</a>
+          <p>The PSU size your build needs and what it costs to run each month.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="data">
+      <h3>Data and statistics</h3>
+      <ul>
+        <li class="catalog-item" data-id="ab-test" data-lang="en" data-search="a/b test significance and sample size calculator a/b test calculator ab test split test statistical significance p value sample size conversion rate experiment data and statistics datos y estadística">
+          <a href="./ab-test/">A/B test significance and sample size calculator</a>
+          <p>Check whether a test result is real, and how many visitors you need before you start.</p>
+        </li>
+        <li class="catalog-item" data-id="standard-deviation" data-lang="en" data-search="standard deviation calculator standard deviation standard deviation variance mean median average z score statistics data and statistics datos y estadística">
+          <a href="./standard-deviation/">Standard deviation calculator</a>
+          <p>Paste numbers to get the mean, median, sample and population standard deviation, variance and z-scores.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="money">
+      <h3>Money and debt</h3>
+      <ul>
+        <li class="catalog-item" data-id="debt-payoff" data-lang="en" data-search="debt payoff calculator: snowball vs avalanche debt payoff debt payoff snowball avalanche credit card loan interest payoff date money and debt dinero y deudas">
+          <a href="./debt-payoff/">Debt payoff calculator: snowball vs avalanche</a>
+          <p>Your debt-free date, the interest you will pay and the order to pay your debts in.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="business">
+      <h3>Business and pricing</h3>
+      <ul>
+        <li class="catalog-item" data-id="margin" data-lang="en" data-search="profit margin and markup calculator margin and markup profit margin markup price cost break even gross margin pricing business and pricing negocio y precios">
+          <a href="./margin/">Profit margin and markup calculator</a>
+          <p>Price from cost and margin, convert margin to markup and find your break-even point.</p>
+        </li>
+        <li class="catalog-item" data-id="furniture" data-lang="en" data-search="custom furniture job pricing furniture job pricing furniture woodworking cabinet quote job pricing carpenter business and pricing negocio y precios">
+          <a href="./furniture/">Custom furniture job pricing</a>
+          <p>Price a woodworking or cabinet job from materials, hours, overhead and the margin you want.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="work">
+      <h3>Work and pay</h3>
+      <ul>
+        <li class="catalog-item" data-id="freelance-rate" data-lang="en" data-search="freelance hourly rate and take-home pay calculator freelance rate freelance hourly rate salary take home pay net income upwork fiverr consultant work and pay trabajo y sueldo">
+          <a href="./freelance-rate/">Freelance hourly rate and take-home pay calculator</a>
+          <p>The hourly rate that covers taxes, costs, time off and Upwork or Fiverr fees, plus hourly to salary.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="creators">
+      <h3>Creators and sellers</h3>
+      <ul>
+        <li class="catalog-item" data-id="fees" data-lang="en" data-search="paypal, ebay and etsy fee calculator seller fees paypal fee ebay fee etsy fee seller marketplace commission creators and sellers creadores y vendedores">
+          <a href="./fees/">PayPal, eBay and Etsy fee calculator</a>
+          <p>What PayPal, eBay and Etsy keep from a sale, what you take home, and what to charge.</p>
+        </li>
+        <li class="catalog-item" data-id="cpm" data-lang="en" data-search="cpm calculator cpm calculator cpm cost per mille thousand impressions ads advertising cpc ctr creators and sellers creadores y vendedores">
+          <a href="./cpm/">CPM calculator</a>
+          <p>Find cost, impressions or CPM from the other two, plus CTR and cost per click.</p>
+        </li>
+        <li class="catalog-item" data-id="youtube-earnings" data-lang="en" data-search="youtube earnings calculator youtube earnings youtube money earnings rpm adsense views shorts income creator creators and sellers creadores y vendedores">
+          <a href="./youtube-earnings/">YouTube earnings calculator</a>
+          <p>Estimate monthly AdSense income from views, niche RPM and Shorts.</p>
+        </li>
+      </ul>
+    </section>
+    </div>
+    <p class="empty-note" id="empty-note" hidden>No calculator matches that yet. <a href="https://github.com/Codxel/datawise-calculators/issues/new">Ask for one on GitHub</a>.</p>
+
+    <section class="featured" aria-labelledby="ro-title">
+      <div class="featured-copy">
+        <h2 class="section-head">Live from the LLM planner</h2>
+        <p class="lead">Every calculator here uses documented formulas that run in your browser. This one ranks open AI models for a graphics card, using the same code as the <a href="llm/">full planner</a>.</p>
+      </div>
+      <section class="readout">
         <h2 id="ro-title">Best local AI model for your graphics card</h2>
         <div class="controls">
           <div class="field"><label for="ro-gpu">Graphics card</label><select id="ro-gpu"><option>NVIDIA RTX 5080</option></select></div>
@@ -68,63 +161,42 @@
       </section>
     </section>
 
-    <h2 class="section-head">The calculators</h2>
-    <div class="tool-rows">
-      <article class="tool-row">
-        <div>
-          <h3><a href="llm/">Which local LLM can my PC run?</a></h3>
-          <p>Ranks 38 open models for your machine and use case, then writes the settings for the app you use to run them.</p>
-          <a class="btn secondary" href="llm/">Open the planner</a>
-        </div>
-        <div>
-          <h4>You enter</h4>
-          <ul><li>Graphics card or Apple chip</li><li>RAM and its speed</li><li>What you will use it for</li></ul>
-        </div>
-        <div>
-          <h4>You get</h4>
-          <ul><li>Best models that fit, ranked</li><li>Memory and speed for each</li><li>Ollama, llama.cpp and LM Studio settings</li></ul>
-        </div>
-      </article>
-      <article class="tool-row">
-        <div>
-          <h3><a href="furniture/">What should I charge for this job?</a></h3>
-          <p>Prices a custom furniture or cabinet job from your real costs and the margin you want to keep.</p>
-          <a class="btn secondary" href="furniture/">Price a job</a>
-        </div>
-        <div>
-          <h4>You enter</h4>
-          <ul><li>Sheets, boards and hardware</li><li>Hours and hourly rate</li><li>Shop overhead and target margin</li></ul>
-        </div>
-        <div>
-          <h4>You get</h4>
-          <ul><li>Price before and after tax</li><li>Profit per labor hour</li><li>Deposit and a full cost breakdown</li></ul>
-        </div>
-      </article>
-    </div>
-
     <h2 class="section-head">How the numbers are worked out</h2>
     <div class="formulas">
-      <div class="formula-line"><span class="what">Memory a model needs</span><span class="eq">parameters × bits per weight ÷ 8 + KV cache + 0.8 GB</span></div>
-      <div class="formula-line"><span class="what">Decoding speed</span><span class="eq">memory bandwidth ÷ bytes read per token</span></div>
-      <div class="formula-line"><span class="what">Job price from a target margin</span><span class="eq">total cost ÷ (1 − margin), rounded up to $5</span></div>
-      <div class="formula-line"><span class="what">Profit per labor hour</span><span class="eq">(price − total cost) ÷ hours</span></div>
+      <div class="formula-line"><span class="what">Monthly AI API cost</span><span class="eq">requests × (input tokens × input price + output tokens × output price) ÷ 1M</span></div>
+      <div class="formula-line"><span class="what">A/B test p-value</span><span class="eq">two-proportion z-test, z = (p<sub>B</sub> − p<sub>A</sub>) ÷ pooled SE</span></div>
+      <div class="formula-line"><span class="what">Price from a target margin</span><span class="eq">cost ÷ (1 − margin)</span></div>
+      <div class="formula-line"><span class="what">Debt interest each month</span><span class="eq">balance × APR ÷ 12</span></div>
+      <div class="formula-line"><span class="what">Power supply size</span><span class="eq">peak load ÷ 0.7, rounded up to a standard size</span></div>
+      <div class="formula-line"><span class="what">Freelance hourly rate</span><span class="eq">(income ÷ (1 − tax) + costs) ÷ (1 − fee) ÷ billable hours</span></div>
     </div>
     <p class="method-note">The calculation code is plain JavaScript with no page logic mixed in, covered by unit tests that run on every change. Nothing you type leaves your browser: there is no backend, no cookies and no analytics. <a href="https://github.com/Codxel/datawise-calculators">Read the source on GitHub</a>.</p>
 
     <h2 class="section-head">Also by the author</h2>
     <ul class="more-list">
+      <li><a href="https://ustarez.gumroad.com/l/debt-payoff-planner">Debt Payoff Planner</a><p>A spreadsheet that tracks every payment, compares snowball and avalanche, and charts your debt-free date.</p></li>
       <li><a href="https://ustarez.gumroad.com/l/claude-data-science-skills">Data Science Skills for Claude Code</a><p>Six tested skills for data profiling with leakage checks, cleaning, EDA reports, ML baselines and model evaluation.</p></li>
       <li><a href="https://apify.com/codxelagent/hacker-news-jobs-scraper">Hacker News Jobs Scraper</a><p>Every "Who is hiring?" post as structured data, with remote, salary and tech stack fields.</p></li>
-      <li><a href="https://apify.com/codxelagent/github-repo-issue-finder">GitHub Repo and Issue Finder</a><p>Repositories and open issues by topic, language, stars and labels, exported as clean data.</p></li>
     </ul>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <span>DataWise Calculators, MIT licensed</span>
-      <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="./llm/">Local LLM planner</a></li><li><a href="./ai-cost/">AI API cost vs local</a></li><li><a href="./bottleneck/">Bottleneck check</a></li><li><a href="./psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="./ab-test/">A/B test calculator</a></li><li><a href="./standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="./debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="./margin/">Margin and markup</a></li><li><a href="./furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="./freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="./fees/">Seller fees</a></li><li><a href="./cpm/">CPM calculator</a></li><li><a href="./youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
     </div>
   </footer>
-  <script type="module" src="src/home/readout.js"></script>
+  <script type="module" src="./src/site/search.js"></script>
+  <script type="module" src="./src/home/readout.js"></script>
 </body>
 </html>

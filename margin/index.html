@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit margin and markup calculator, with break-even | DataWise Calculators</title>
+  <meta name="description" content="Find the selling price from your cost and target margin or markup, convert margin to markup, and see how many units you must sell to break even. Free, formulas shown.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/margin/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/margin/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/margen/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Profit margin and markup calculator">
+  <meta property="og:description" content="Price from cost and margin, margin vs markup, and your break-even point.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/margin/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Profit margin and markup calculator","url":"https://codxel.github.io/datawise-calculators/margin/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/margen/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Margin vs markup, solved both ways</span>
+      <h1>Price it right: <span class="grad">margin, markup and break-even.</span></h1>
+      <p class="lead">Enter your cost and the price, margin or markup you have in mind. The calculator fills in the rest and shows why a 50% markup is only a 33% margin.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="margin-form" aria-label="Price">
+        <div class="grid">
+          <div class="field"><label for="cost">Cost per unit ($)</label><input id="cost" type="number" min="0" step="0.01" value="40"><span class="hint">Everything it costs you to make or buy one</span></div>
+          <div class="field"><label for="known">I know the</label>
+            <select id="known"><option value="margin" selected>Margin I want (%)</option><option value="markup">Markup I want (%)</option><option value="price">Selling price ($)</option></select></div>
+          <div class="field"><label for="knownValue">Value</label><input id="knownValue" type="number" step="0.01" value="40"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Result">
+        <p class="verdict" id="margin-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Selling price</div><div class="value" id="price">-</div></div>
+          <div class="stat"><div class="label">Profit per unit</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Margin</div><div class="value" id="marginOut">-</div></div>
+          <div class="stat"><div class="label">Markup</div><div class="value" id="markupOut">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="margin-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2 id="break-even">Break-even point</h2>
+    <div class="calc-layout">
+      <form class="card" id="be-form" aria-label="Break-even">
+        <div class="grid">
+          <div class="field"><label for="fixedCosts">Fixed costs per month ($)</label><input id="fixedCosts" type="number" min="0" value="3000"><span class="hint">Rent, salaries, software, loan payments</span></div>
+          <div class="field"><label for="pricePerUnit">Price per unit ($)</label><input id="pricePerUnit" type="number" min="0" step="0.01" value="66.67"></div>
+          <div class="field"><label for="variableCostPerUnit">Variable cost per unit ($)</label><input id="variableCostPerUnit" type="number" min="0" step="0.01" value="40"></div>
+          <div class="field"><label for="targetProfit">Target profit per month ($, optional)</label><input id="targetProfit" type="number" min="0" value="0"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Break-even result">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Units to break even</div><div class="value" id="be-units">-</div></div>
+          <div class="stat"><div class="label">Revenue to break even</div><div class="value" id="be-revenue">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="be-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Margin or markup?</h2>
+    <div class="grid grid-2">
+      <div class="card prose">
+        <p><strong>Margin</strong> is profit as a share of the price: <span class="formula">margin = (price − cost) ÷ price</span>. <strong>Markup</strong> is profit as a share of the cost: <span class="formula">markup = (price − cost) ÷ cost</span>.</p>
+        <p>To hit a margin: <span class="formula">price = cost ÷ (1 − margin)</span>. To apply a markup: <span class="formula">price = cost × (1 + markup)</span>. Break-even units = fixed costs ÷ (price − variable cost).</p>
+        <p>Pricing custom furniture or woodwork? The <a href="../furniture/">furniture quote calculator</a> adds materials, labor hours and overhead first.</p>
+      </div>
+      <div class="card">
+        <table class="result-table"><thead><tr><th>Margin</th><th>Same as markup</th></tr></thead><tbody id="convert-rows"></tbody></table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/business/margin-ui.js"></script>
+</body>
+</html>

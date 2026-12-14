@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance hourly rate and take-home pay calculator | DataWise Calculators</title>
+  <meta name="description" content="Work out the hourly rate you must charge as a freelancer to cover taxes, business costs, unpaid hours, time off and Upwork or Fiverr fees, and turn any hourly pay into take-home pay.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/freelance-rate/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/freelance-rate/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/tarifa-freelance/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freelance hourly rate calculator">
+  <meta property="og:description" content="The rate that covers taxes, costs, time off and platform fees, plus hourly to take-home pay.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/freelance-rate/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance hourly rate and take-home pay calculator","url":"https://codxel.github.io/datawise-calculators/freelance-rate/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/tarifa-freelance/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Works for any country: you enter your own tax rate</span>
+      <h1>What should you charge per hour <span class="grad">to take home what you need?</span></h1>
+      <p class="lead">Start from the yearly income you want to keep. Add taxes, business costs, the hours nobody pays for, vacations and platform fees, and get the hourly rate that covers all of it.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="rate-form" aria-label="Your goal">
+        <div class="grid">
+          <div class="field"><label for="targetNet">Income you want to keep per year ($)</label><input id="targetNet" type="number" min="0" step="1000" value="60000"><span class="hint">After tax and business costs</span></div>
+          <div class="field"><label for="taxPct">Effective tax rate (%)</label><input id="taxPct" type="number" min="0" max="90" value="25"><span class="hint">Income plus self-employment tax</span></div>
+          <div class="field"><label for="expenses">Business costs per year ($)</label><input id="expenses" type="number" min="0" step="100" value="6000"><span class="hint">Software, gear, insurance, health plan</span></div>
+          <div class="field"><label for="hoursPerWeek">Hours you work per week</label><input id="hoursPerWeek" type="number" min="0" max="100" value="40"></div>
+          <div class="field"><label for="billablePct">Share of hours you can bill (%)</label><input id="billablePct" type="number" min="1" max="100" value="70"><span class="hint">The rest goes to sales, admin and learning</span></div>
+          <div class="field"><label for="weeksOff">Weeks off per year</label><input id="weeksOff" type="number" min="0" max="51" value="6"><span class="hint">Vacation, holidays, sick days</span></div>
+          <div class="field"><label for="platform">Where you find clients</label><select id="platform"></select></div>
+          <div class="field"><label for="salary">Compare with a salary of ($, optional)</label><input id="salary" type="number" min="0" step="1000" value="70000"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Rate">
+        <p class="verdict" id="rate-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Minimum hourly rate</div><div class="value" id="hourly">-</div></div>
+          <div class="stat"><div class="label">Day rate (8 h)</div><div class="value" id="daily">-</div></div>
+          <div class="stat"><div class="label">Billing per month</div><div class="value" id="monthly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="rate-rows"></tbody></table>
+        <p class="section-note" id="salary-note"></p>
+      </section>
+    </div>
+
+    <h2 id="take-home">Hourly pay to take-home pay</h2>
+    <div class="calc-layout">
+      <form class="card" id="pay-form" aria-label="Hourly pay">
+        <div class="grid">
+          <div class="field"><label for="payHourly">Hourly pay ($)</label><input id="payHourly" type="number" min="0" step="0.5" value="25"></div>
+          <div class="field"><label for="payHours">Hours per week</label><input id="payHours" type="number" min="0" max="100" value="40"></div>
+          <div class="field"><label for="payWeeks">Paid weeks per year</label><input id="payWeeks" type="number" min="1" max="52" value="52"></div>
+          <div class="field"><label for="payTax">Effective tax rate (%)</label><input id="payTax" type="number" min="0" max="90" value="20"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Take-home pay">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Take-home per month</div><div class="value" id="netMonth">-</div></div>
+          <div class="stat"><div class="label">Take-home per year</div><div class="value" id="netYear">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="pay-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>The formula</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Revenue you need</h3><p><span class="formula">income ÷ (1 − tax rate) + business costs</span>, then ÷ (1 − platform fee) for what clients must pay.</p></div>
+      <div class="card prose"><h3>Hours you can bill</h3><p><span class="formula">hours per week × billable share × (52 − weeks off)</span>. Most freelancers bill 50 to 75% of the hours they work.</p></div>
+      <div class="card prose"><h3>Your rate</h3><p>Client revenue ÷ billable hours. Treat it as the floor: price by value when you can, and raise it for rush jobs.</p></div>
+      <div class="card prose"><h3>Why it beats the salary math</h3><p>An employer pays for your vacations, equipment and part of your taxes. As a freelancer you pay all of it, so the same income needs a much higher hourly rate.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/work/rate-ui.js"></script>
+</body>
+</html>

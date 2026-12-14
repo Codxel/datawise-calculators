@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC power supply (PSU) calculator and electricity cost | DataWise Calculators</title>
+  <meta name="description" content="Find the wattage your PC power supply needs from your CPU, graphics card and parts, with headroom for spikes, plus what the PC costs to run each month.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/psu/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PC power supply calculator">
+  <meta property="og:description" content="The PSU wattage your build needs, with headroom, and the monthly electricity cost.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/psu/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Power supply (PSU) wattage and electricity cost calculator","url":"https://codxel.github.io/datawise-calculators/psu/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Vendor power specs · sized for 70% load</span>
+      <h1>How many watts does your PC <span class="grad">really need?</span></h1>
+      <p class="lead">Pick your processor and graphics card, add the rest of the build, and get a power supply size with room for spikes. Then see what the PC adds to your electricity bill.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="psu-form" aria-label="Your build">
+        <p class="fieldset-title">Main parts</p>
+        <div class="grid">
+          <div class="field"><label for="cpu">Processor (CPU)</label><select id="cpu"></select></div>
+          <div class="field"><label for="gpu">Graphics card (GPU)</label><select id="gpu"></select></div>
+          <div class="field"><label for="gpuCount">Number of graphics cards</label><input id="gpuCount" type="number" min="1" max="4" value="1"></div>
+          <div class="field"><label for="ramSticks">Memory sticks</label><input id="ramSticks" type="number" min="1" max="8" value="2"></div>
+          <div class="field"><label for="drives">SSDs and hard drives</label><input id="drives" type="number" min="0" max="12" value="2"></div>
+          <div class="field"><label for="fans">Case fans</label><input id="fans" type="number" min="0" max="15" value="4"></div>
+          <div class="field"><label for="extrasWatts">Other (RGB, USB devices, pump), W</label><input id="extrasWatts" type="number" min="0" value="15"></div>
+        </div>
+        <p class="fieldset-title">Running cost</p>
+        <div class="grid">
+          <div class="field"><label for="gamingHours">Gaming hours per day</label><input id="gamingHours" type="number" min="0" max="24" step="0.5" value="3"></div>
+          <div class="field"><label for="idleHours">Light use hours per day</label><input id="idleHours" type="number" min="0" max="24" step="0.5" value="4"></div>
+          <div class="field"><label for="pricePerKWh">Electricity ($ per kWh)</label><input id="pricePerKWh" type="number" min="0" step="0.01" value="0.17"></div>
+          <div class="field"><label for="efficiency">PSU rating</label>
+            <select id="efficiency"><option value="0.85">80 Plus Bronze</option><option value="0.9" selected>80 Plus Gold</option><option value="0.92">80 Plus Platinum</option><option value="0.94">80 Plus Titanium</option></select></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Power">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Recommended PSU</div><div class="value" id="size">-</div></div>
+          <div class="stat"><div class="label">Peak draw</div><div class="value" id="peak">-</div></div>
+          <div class="stat"><div class="label">Bare minimum</div><div class="value" id="minimum">-</div></div>
+          <div class="stat"><div class="label">Electricity per month</div><div class="value" id="monthly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="psu-rows"></tbody></table>
+        <p class="section-note" id="psu-note"></p>
+      </section>
+    </div>
+
+    <h2>How the size is chosen</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Peak draw</h3><p>CPU peak package power + GPU board power + 50 W motherboard + 5 W per memory stick + 8 W per drive + 3 W per fan + extras.</p></div>
+      <div class="card prose"><h3>Headroom</h3><p><span class="formula">PSU ≥ peak ÷ 0.7</span>, rounded up to a common size. Power supplies run cooler, quieter and most efficiently around half to 70% load, and modern cards spike well above their rating for milliseconds.</p></div>
+      <div class="card prose"><h3>Running cost</h3><p>Gaming draws about 85% of GPU and 60% of CPU peak; light use about 60 W at the wall. Wall power = DC load ÷ PSU efficiency.</p></div>
+      <div class="card prose"><h3>Connectors matter too</h3><p>RTX 40 and 50 series cards use the 12V-2x6 (12VHPWR) plug. An ATX 3.1 power supply with a native cable is safer than adapters.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/pc/psu-ui.js"></script>
+</body>
+</html>

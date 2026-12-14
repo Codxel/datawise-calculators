@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayPal, eBay and Etsy fee calculator (2026 rates) | DataWise Calculators</title>
+  <meta name="description" content="See what PayPal, eBay and Etsy take from a sale with current 2026 US fee rates, how much you keep, and what to charge to receive an exact amount after PayPal fees.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/fees/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PayPal, eBay and Etsy fee calculator">
+  <meta property="og:description" content="Fees, what you keep, and what to charge, with current US rates.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/fees/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PayPal, eBay and Etsy fee calculator","url":"https://codxel.github.io/datawise-calculators/fees/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">All calculators</a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">US rates checked December 14, 2026</span>
+      <h1>What PayPal, eBay and Etsy <span class="grad">really take from each sale.</span></h1>
+      <p class="lead">Enter the sale and see every fee, what lands in your account and your profit. Jump to <a href="#paypal">PayPal</a>, <a href="#ebay">eBay</a> or <a href="#etsy">Etsy</a>.</p>
+    </section>
+
+    <h2 id="paypal">PayPal</h2>
+    <div class="calc-layout">
+      <form class="card" id="paypal-form" aria-label="PayPal payment">
+        <div class="grid">
+          <div class="field"><label for="ppAmount">Payment amount ($)</label><input id="ppAmount" type="number" min="0" step="0.01" value="100"></div>
+          <div class="field"><label for="ppRate">Payment type</label>
+            <select id="ppRate">
+              <option value="goods">Goods and services (invoice, link): 2.99%</option>
+              <option value="checkout" selected>PayPal Checkout on a website: 3.49% + $0.49</option>
+              <option value="card">Card payments (advanced checkout): 2.99% + $0.49</option>
+              <option value="venmo">Venmo for business: 3.49% + $0.49</option>
+            </select></div>
+          <label class="check"><input id="ppInternational" type="checkbox"> Buyer is outside the US (+1.5%)</label>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="PayPal result">
+        <div class="stats">
+          <div class="stat primary"><div class="label">You receive</div><div class="value" id="ppNet">-</div></div>
+          <div class="stat"><div class="label">PayPal fee</div><div class="value" id="ppFee">-</div></div>
+          <div class="stat"><div class="label">Ask for, to receive the full amount</div><div class="value" id="ppAsk">-</div></div>
+        </div>
+        <p class="section-note" id="ppNote"></p>
+      </section>
+    </div>
+
+    <h2 id="ebay">eBay</h2>
+    <div class="calc-layout">
+      <form class="card" id="ebay-form" aria-label="eBay sale">
+        <div class="grid">
+          <div class="field"><label for="ebPrice">Sold price ($)</label><input id="ebPrice" type="number" min="0" step="0.01" value="80"></div>
+          <div class="field"><label for="ebShipping">Shipping charged ($)</label><input id="ebShipping" type="number" min="0" step="0.01" value="10"></div>
+          <div class="field"><label for="ebTax">Sales tax the buyer pays ($)</label><input id="ebTax" type="number" min="0" step="0.01" value="6"><span class="hint">eBay charges its fee on this too</span></div>
+          <div class="field"><label for="ebFvf">Final value fee (%)</label><input id="ebFvf" type="number" min="0" max="20" step="0.05" value="13.6"><span class="hint">13.6% in most categories</span></div>
+          <div class="field"><label for="ebCost">What the item cost you ($)</label><input id="ebCost" type="number" min="0" step="0.01" value="30"></div>
+          <div class="field"><label for="ebShipCost">Your shipping cost ($)</label><input id="ebShipCost" type="number" min="0" step="0.01" value="9"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="eBay result">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Profit</div><div class="value" id="ebProfit">-</div></div>
+          <div class="stat"><div class="label">eBay fees</div><div class="value" id="ebFees">-</div></div>
+          <div class="stat"><div class="label">Fees as % of sale</div><div class="value" id="ebPct">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="ebRows"></tbody></table>
+      </section>
+    </div>
+
+    <h2 id="etsy">Etsy</h2>
+    <div class="calc-layout">
+      <form class="card" id="etsy-form" aria-label="Etsy sale">
+        <div class="grid">
+          <div class="field"><label for="etPrice">Item price ($)</label><input id="etPrice" type="number" min="0" step="0.01" value="45"></div>
+          <div class="field"><label for="etShipping">Shipping charged ($)</label><input id="etShipping" type="number" min="0" step="0.01" value="6"></div>
+          <div class="field"><label for="etTax">Sales tax the buyer pays ($)</label><input id="etTax" type="number" min="0" step="0.01" value="3.5"></div>
+          <div class="field"><label for="etCost">Materials and labor ($)</label><input id="etCost" type="number" min="0" step="0.01" value="15"></div>
+          <div class="field"><label for="etShipCost">Your shipping cost ($)</label><input id="etShipCost" type="number" min="0" step="0.01" value="5.5"></div>
+          <label class="check"><input id="etOffsite" type="checkbox"> Sale came from an Offsite Ad</label>
+          <label class="check"><input id="etLarge" type="checkbox"> Shop made $10,000+ in the last year</label>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Etsy result">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Profit</div><div class="value" id="etProfit">-</div></div>
+          <div class="stat"><div class="label">Etsy fees</div><div class="value" id="etFees">-</div></div>
+          <div class="stat"><div class="label">Fees as % of sale</div><div class="value" id="etPct">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="etRows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Where the numbers come from</h2>
+    <div class="grid">
+      <div class="card prose"><h3>PayPal</h3><p>US merchant rates. To receive an exact amount: <span class="formula">ask = (amount + fixed fee) ÷ (1 − rate)</span>. Currency conversion adds about 3 to 4% more.</p></div>
+      <div class="card prose"><h3>eBay</h3><p>13.6% final value fee on the total the buyer pays (item, shipping and sales tax) up to $7,500, 2.35% above that, plus $0.40 per order ($0.30 at $10 or less). Store subscribers and some categories pay less.</p></div>
+      <div class="card prose"><h3>Etsy</h3><p>$0.20 listing, 6.5% transaction fee on item and shipping, 3% + $0.25 payment processing on the total with tax, and an Offsite Ads fee of 15% (12% for larger shops) capped at $100.</p></div>
+      <div class="card prose"><h3>Check before you price</h3><p>Fees change and vary by country and category. Confirm on each platform's fee page; this calculator shows the standard US case.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>DataWise Calculators, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/fees/fees-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!--meta {
+ "title": "Calculadora para pagar deudas: bola de nieve o avalancha | DataWise",
+ "description": "Anota tus tarjetas y préstamos para ver cuándo quedas libre de deudas, cuánto interés pagas y en qué orden, con los métodos bola de nieve y avalancha, frente a pagar solo mínimos.",
+ "ogTitle": "Calculadora para pagar deudas",
+ "ogDescription": "Cuándo terminas de pagar y cuánto interés te cuesta cada estrategia, lado a lado.",
+ "scripts": ["src/debt/payoff-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Bola de nieve, avalancha y mínimos, lado a lado</span>
+      <h1>¿Cuándo terminas de pagar tus deudas, <span class="grad">y qué método te cuesta menos?</span></h1>
+      <p class="lead">Anota cada deuda con su saldo, interés anual y pago mínimo. Suma lo que puedes pagar de más cada mes y compara los planes bola de nieve y avalancha.</p>
+    </section>
+
+    <form class="card" id="debt-form" aria-label="Tus deudas">
+      <div class="debt-rows" id="debt-rows"></div>
+      <div class="actions"><button type="button" class="btn secondary" id="add-debt">+ Agregar deuda</button></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="field"><label for="extra">Pago extra al mes</label><input id="extra" type="number" min="0" step="10" value="200"><span class="hint">Además de todos los mínimos, en tu moneda</span></div>
+        <div class="field"><label for="strategy">Ver detalle de</label>
+          <select id="strategy"><option value="avalanche" selected>Avalancha (mayor interés primero)</option><option value="snowball">Bola de nieve (menor saldo primero)</option><option value="minimum">Solo pagos mínimos</option></select></div>
+      </div>
+    </form>
+
+    <section class="card" aria-live="polite" aria-label="Plan" style="margin-top:20px">
+      <p class="verdict" id="debt-verdict"></p>
+      <div class="stats">
+        <div class="stat primary"><div class="label">Libre de deudas en</div><div class="value" id="debt-free">-</div></div>
+        <div class="stat"><div class="label">Interés total</div><div class="value" id="interest">-</div></div>
+        <div class="stat"><div class="label">Pagas cada mes</div><div class="value" id="budget">-</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="result-table">
+          <thead><tr><th>Estrategia</th><th class="num">Tiempo</th><th class="num">Interés</th><th class="num">Total pagado</th></tr></thead>
+          <tbody id="strategy-rows"></tbody>
+        </table>
+      </div>
+      <p class="section-note" id="order"></p>
+      <div class="curve" id="curve" aria-hidden="true"></div>
+      <p class="section-note">Saldo total en el tiempo, una barra por trimestre.</p>
+    </section>
+
+    <h2>¿Bola de nieve o avalancha?</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Avalancha</h3><p>Pon todo el dinero extra en la deuda con el interés más alto. Siempre es la que menos interés cuesta.</p></div>
+      <div class="card prose"><h3>Bola de nieve</h3><p>Paga primero el saldo más chico. Cierras cuentas antes y eso motiva a mucha gente. Suele costar un poco más.</p></div>
+      <div class="card prose"><h3>Arrastre</h3><p>Cuando terminas una deuda, su pago mínimo pasa a la siguiente, así lo que pagas al mes nunca baja.</p></div>
+      <div class="card prose"><h3>La cuenta</h3><p>Cada mes: <span class="formula">interés = saldo × tasa anual ÷ 12</span>, luego los mínimos de todas, luego el extra a la deuda objetivo.</p></div>
+    </div>

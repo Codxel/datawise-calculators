@@ -2,7 +2,7 @@
 
 # DataWise Calculators
 
-**Open-source browser calculators built on real data and transparent models.**
+**A universal calculator: 16 open-source browser tools with the math shown, plus a search box that also does arithmetic.**
 
 [![CI](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f6b52.svg)](LICENSE)
@@ -10,8 +10,10 @@
 ![Vanilla JS](https://img.shields.io/badge/vanilla-ES%20modules-f7df1e.svg)
 
 [**Live demo**](https://codxel.github.io/datawise-calculators/) ·
+[AI API cost](https://codxel.github.io/datawise-calculators/ai-cost/) ·
 [Local LLM planner](https://codxel.github.io/datawise-calculators/llm/) ·
-[Furniture job pricing](https://codxel.github.io/datawise-calculators/furniture/)
+[Debt payoff](https://codxel.github.io/datawise-calculators/debt-payoff/) ·
+[En español](https://codxel.github.io/datawise-calculators/es/)
 
 </div>
 
@@ -21,10 +23,27 @@
 
 DataWise Calculators is a set of static, privacy-friendly web tools that turn specs and cost inputs into clear decisions. All of the computation runs client-side, there is no backend, and every formula is documented and unit tested.
 
-| Tool | What it answers | Highlights |
+The home page works as one **universal calculator**: type to filter every tool by name or keyword (accent-insensitive, in English or Spanish), or type an expression such as `15% of 240`, `1500 + 13%` or `sqrt(2) * 3` and get the answer in place. Expressions go through a small recursive-descent parser in [`src/site/expr.js`](src/site/expr.js); nothing is passed to `eval`.
+
+![Typing a sum in the search box](docs/screenshots/home-math.png)
+
+| Category | Tool | What it answers |
 | --- | --- | --- |
-| **Local LLM hardware planner** | *Which open model should I run on this machine, and with what settings?* | 38 models, 66 hardware profiles, memory and speed estimates, MoE-aware offloading, Ollama / llama.cpp / LM Studio configs |
-| **Furniture job pricing** | *What should I charge for this custom job?* | Margin-based pricing, waste allowance, overhead per hour, deposit check, margin-to-markup conversion |
+| AI and hardware | [Local LLM planner](https://codxel.github.io/datawise-calculators/llm/) | Which open model runs on this machine, how fast, and with what runner settings |
+| | [AI API cost and token counter](https://codxel.github.io/datawise-calculators/ai-cost/) | Monthly cost of 13 Claude, GPT, Gemini and DeepSeek models for a workload, and when a local GPU pays back |
+| | [CPU/GPU bottleneck](https://codxel.github.io/datawise-calculators/bottleneck/) | Which part limits games at 1080p, 1440p and 4K, and the smallest upgrade that balances it |
+| | [Power supply (PSU)](https://codxel.github.io/datawise-calculators/psu/) | PSU wattage with headroom, plus monthly electricity cost |
+| Data and statistics | [A/B test](https://codxel.github.io/datawise-calculators/ab-test/) | Significance (z-test, p-value, confidence interval) and sample size before a test |
+| | [Standard deviation](https://codxel.github.io/datawise-calculators/standard-deviation/) | Sample and population SD, variance, median, standard error, z-scores |
+| Money and debt | [Debt payoff](https://codxel.github.io/datawise-calculators/debt-payoff/) · [es](https://codxel.github.io/datawise-calculators/es/deudas/) | Debt-free date and interest with snowball, avalanche and minimum payments |
+| Business and pricing | [Margin and markup](https://codxel.github.io/datawise-calculators/margin/) · [es](https://codxel.github.io/datawise-calculators/es/margen/) | Price from cost and margin or markup, conversion table, break-even units |
+| | [Furniture job pricing](https://codxel.github.io/datawise-calculators/furniture/) | What to charge for a custom woodworking job |
+| Work and pay | [Freelance rate](https://codxel.github.io/datawise-calculators/freelance-rate/) · [es](https://codxel.github.io/datawise-calculators/es/tarifa-freelance/) | Hourly rate that covers taxes, costs, time off and platform fees; hourly to take-home pay |
+| Creators and sellers | [PayPal, eBay and Etsy fees](https://codxel.github.io/datawise-calculators/fees/) | Fees, profit and what to charge, with current US rates |
+| | [CPM](https://codxel.github.io/datawise-calculators/cpm/) | Spend, impressions or CPM from the other two, plus CPC and CTR |
+| | [YouTube earnings](https://codxel.github.io/datawise-calculators/youtube-earnings/) | Monthly and yearly ad revenue range by niche RPM, long-form and Shorts |
+
+Prices and fee schedules that change over time carry a "checked on" date in their source file (`PRICES_CHECKED`, `FEES_CHECKED`).
 
 ## Local LLM hardware planner
 
@@ -47,9 +66,22 @@ The model is a deliberate simplification for planning. Speeds are single-user de
 
 Prices are set from a target **margin** rather than a markup (`price = cost / (1 - margin)`, rounded up to $5). The tool reports profit, profit per labor hour, the equivalent markup, tax, deposit and balance, and warns when the deposit does not cover materials.
 
+## AI API cost vs local
+
+![AI API cost table](docs/screenshots/ai-cost.png)
+
+`monthly cost = requests × (input tokens × input price + output tokens × output price) ÷ 1M` for every model, ranked. The local side adds electricity while the GPU is busy and the hardware spread over its useful life; payback is `hardware ÷ (API bill − electricity)`. The token counter uses the usual English heuristics (about 4 characters or ¾ of a word per token) and shows a range.
+
+## Debt payoff
+
+![Debt payoff comparison](docs/screenshots/debt-payoff.png)
+
+A month-by-month simulation: interest at `APR ÷ 12`, minimums on every debt, then the extra payment on the target debt (highest APR for avalanche, smallest balance for snowball). Paid-off minimums roll over to the next target.
+
 ## Tech stack
 
-- **HTML + CSS + vanilla JavaScript (ES modules).** No framework, no build step, no runtime dependencies.
+- **HTML + CSS + vanilla JavaScript (ES modules).** No framework and no runtime dependencies.
+- **A tiny page generator** ([`scripts/build.mjs`](scripts/build.mjs), plain Node) writes the shared header, footer, SEO tags, `hreflang` pairs, JSON-LD and `sitemap.xml` around each page fragment. The generated HTML is committed, so GitHub Pages serves it as is, and CI fails if it is stale.
 - **`node:test`** for unit tests of the pure calculation modules.
 - **Playwright** (optional) to render the README screenshots.
 - **GitHub Actions** for CI and **GitHub Pages** for hosting.
@@ -59,31 +91,43 @@ Prices are set from a target **margin** rather than a markup (`price = cost / (1
 
 ```text
 .
-├── index.html               # Landing page
-├── llm/index.html           # Local LLM planner page
-├── furniture/index.html     # Furniture pricing page
-├── assets/
-│   ├── main.css             # Design tokens, layout and components (light/dark)
-│   ├── fonts/               # Self-hosted Archivo variable font (SIL OFL 1.1)
-│   └── favicon.svg
+├── pages/                   # Page fragments (<main> content + meta header), one per tool
+├── index.html, es/, llm/, ai-cost/, ...   # Generated pages (do not edit by hand)
+├── sitemap.xml              # Generated
+├── assets/                  # main.css (tokens, components, dark mode), fonts, favicon
 ├── src/
-│   ├── llm/
-│   │   ├── catalog.js       # GPUs, RAM kits, quantizations and models (data)
-│   │   ├── planner.js       # Pure estimation and ranking logic
-│   │   └── ui.js            # DOM bindings
-│   ├── furniture/
-│   │   ├── pricing.js       # Pure pricing logic
-│   │   └── ui.js            # DOM bindings
-│   ├── home/readout.js      # Live planner readout on the landing page
-│   └── shared/dom.js        # Escaping, currency formatting, clipboard
-├── tests/                   # node:test unit tests
+│   ├── site/
+│   │   ├── registry.js      # Site name, categories and every tool (single source of truth)
+│   │   ├── expr.js          # Safe expression parser for the search box
+│   │   └── search.js        # Catalog filter, category chips, inline answers
+│   ├── llm/                 # catalog.js (data), planner.js (logic), ui.js
+│   ├── ai-cost/             # costs.js, ui.js
+│   ├── pc/                  # hardware.js (data), bottleneck.js, psu.js, UIs
+│   ├── stats/               # normal.js, abtest.js, describe.js, UIs
+│   ├── debt/                # payoff.js, payoff-ui.js (English and Spanish)
+│   ├── business/            # margin.js, margin-ui.js (English and Spanish)
+│   ├── work/                # rate.js, rate-ui.js (English and Spanish)
+│   ├── fees/                # fees.js, fees-ui.js
+│   ├── creator/             # cpm.js, cpm-ui.js, youtube-ui.js
+│   ├── furniture/           # pricing.js, ui.js
+│   ├── home/readout.js      # Live LLM readout on the home page
+│   └── shared/dom.js        # Escaping, number/money formatting, form binding
+├── tests/                   # node:test unit tests (logic, parser, registry)
 ├── scripts/
+│   ├── build.mjs            # Generates pages and sitemap; --check for CI
 │   ├── check-links.mjs      # Fails CI on broken internal links
 │   └── screenshots.mjs      # Regenerates docs/screenshots
 └── .github/workflows/ci.yml
 ```
 
-Logic and presentation are separated on purpose: `planner.js` and `pricing.js` never touch the DOM, so they can be tested in Node and reused elsewhere.
+Logic and presentation are separated on purpose: every calculation module is pure (no DOM), so it is tested in Node and reused by both language versions.
+
+### Adding a calculator
+
+1. Write the pure logic in `src/<area>/` with tests in `tests/`.
+2. Add `pages/<id>.html` with a `<!--meta {...}-->` header (title, description, scripts) and the page's `<main>` content.
+3. Register the tool in `src/site/registry.js` (path, category, title, keywords, optional language `pair`).
+4. Run `npm run build` and `npm run check`.
 
 ## Getting started
 
@@ -97,9 +141,11 @@ cd datawise-calculators
 npm start              # same as: python3 -m http.server 8000
 # open http://localhost:8000
 
-# Run the unit tests and link check
-npm test
-node scripts/check-links.mjs
+# Regenerate pages after editing pages/ or the registry
+npm run build
+
+# Generated files up to date, links, unit tests
+npm run check
 
 # Regenerate README screenshots (requires Playwright)
 npm run screenshots
@@ -115,7 +161,8 @@ The site is plain static files. In **Settings → Pages**, choose *Deploy from a
 
 ## Roadmap
 
-- Shareable URLs that encode the planner inputs
+- Shareable URLs that encode each calculator's inputs
+- More Spanish versions (AI cost, A/B test)
 - Prompt-processing (prefill) speed estimates alongside decoding speed
 - Export the furniture quote as a printable PDF
 

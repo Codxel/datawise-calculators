@@ -24,6 +24,15 @@ const shots = [
     },
   },
   { path: '/furniture/', file: 'furniture-pricing.png' },
+  {
+    path: '/?q=15%25%20of%20240',
+    file: 'home-math.png',
+    setup: async (page) => { await page.locator('#q').evaluate((el) => el.scrollIntoView({ block: 'start' })); await page.evaluate(() => window.scrollBy(0, -140)); },
+  },
+  { path: '/ai-cost/', file: 'ai-cost.png', setup: (page) => page.locator('.calc-layout').evaluate((el) => window.scrollTo(0, el.offsetTop - 24)) },
+  { path: '/debt-payoff/', file: 'debt-payoff.png', setup: (page) => page.locator('#debt-verdict').evaluate((el) => window.scrollTo(0, el.closest('section').offsetTop - 24)) },
+  { path: '/ab-test/', file: 'ab-test.png' },
+  { path: '/es/margen/', file: 'margen-es.png' },
 ];
 
 const browser = await chromium.launch();

@@ -1,0 +1,64 @@
+<!--meta {
+ "title": "Calculadora de tarifa por hora freelance y sueldo neto | DataWise",
+ "description": "Calcula cuánto cobrar por hora como freelance para cubrir impuestos, gastos, horas no pagadas, vacaciones y comisiones de Upwork o Fiverr, y convierte un pago por hora en sueldo neto.",
+ "ogTitle": "Calculadora de tarifa por hora freelance",
+ "ogDescription": "La tarifa que cubre impuestos, gastos, vacaciones y comisiones, y de pago por hora a sueldo neto.",
+ "scripts": ["src/work/rate-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Sirve en cualquier país: tú pones tu tasa de impuestos</span>
+      <h1>¿Cuánto cobrar por hora <span class="grad">para ganar lo que necesitas?</span></h1>
+      <p class="lead">Parte del ingreso anual que quieres que te quede. Suma impuestos, gastos del negocio, las horas que nadie paga, vacaciones y comisiones, y obtén la tarifa por hora que lo cubre todo.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="rate-form" aria-label="Tu meta">
+        <div class="grid">
+          <div class="field"><label for="targetNet">Ingreso que quieres que te quede al año</label><input id="targetNet" type="number" min="0" step="1000" value="24000"><span class="hint">Después de impuestos y gastos, en tu moneda</span></div>
+          <div class="field"><label for="taxPct">Tasa efectiva de impuestos (%)</label><input id="taxPct" type="number" min="0" max="90" value="13"></div>
+          <div class="field"><label for="expenses">Gastos del negocio al año</label><input id="expenses" type="number" min="0" step="100" value="1500"><span class="hint">Software, equipo, internet, seguro</span></div>
+          <div class="field"><label for="hoursPerWeek">Horas que trabajas por semana</label><input id="hoursPerWeek" type="number" min="0" max="100" value="40"></div>
+          <div class="field"><label for="billablePct">Parte de horas que puedes cobrar (%)</label><input id="billablePct" type="number" min="1" max="100" value="70"><span class="hint">El resto va a ventas, trámites y aprender</span></div>
+          <div class="field"><label for="weeksOff">Semanas libres al año</label><input id="weeksOff" type="number" min="0" max="51" value="4"><span class="hint">Vacaciones, feriados, enfermedad</span></div>
+          <div class="field"><label for="platform">Dónde consigues clientes</label><select id="platform"></select></div>
+          <div class="field"><label for="salary">Comparar con un sueldo anual de (opcional)</label><input id="salary" type="number" min="0" step="1000" value="0"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Tarifa">
+        <p class="verdict" id="rate-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Tarifa mínima por hora</div><div class="value" id="hourly">-</div></div>
+          <div class="stat"><div class="label">Por día (8 h)</div><div class="value" id="daily">-</div></div>
+          <div class="stat"><div class="label">Facturación al mes</div><div class="value" id="monthly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="rate-rows"></tbody></table>
+        <p class="section-note" id="salary-note"></p>
+      </section>
+    </div>
+
+    <h2 id="take-home">De pago por hora a sueldo neto</h2>
+    <div class="calc-layout">
+      <form class="card" id="pay-form" aria-label="Pago por hora">
+        <div class="grid">
+          <div class="field"><label for="payHourly">Pago por hora</label><input id="payHourly" type="number" min="0" step="0.5" value="15"></div>
+          <div class="field"><label for="payHours">Horas por semana</label><input id="payHours" type="number" min="0" max="100" value="40"></div>
+          <div class="field"><label for="payWeeks">Semanas pagadas al año</label><input id="payWeeks" type="number" min="1" max="52" value="52"></div>
+          <div class="field"><label for="payTax">Tasa efectiva de impuestos (%)</label><input id="payTax" type="number" min="0" max="90" value="13"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Sueldo neto">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Neto al mes</div><div class="value" id="netMonth">-</div></div>
+          <div class="stat"><div class="label">Neto al año</div><div class="value" id="netYear">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="pay-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>La fórmula</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Lo que necesitas facturar</h3><p><span class="formula">ingreso ÷ (1 − impuestos) + gastos</span>, y luego ÷ (1 − comisión) para saber lo que deben pagar los clientes.</p></div>
+      <div class="card prose"><h3>Horas que puedes cobrar</h3><p><span class="formula">horas por semana × parte facturable × (52 − semanas libres)</span>. La mayoría cobra entre 50 y 75% de lo que trabaja.</p></div>
+      <div class="card prose"><h3>Tu tarifa</h3><p>Facturación ÷ horas cobrables. Tómala como piso: cobra por valor cuando puedas y sube el precio en trabajos urgentes.</p></div>
+      <div class="card prose"><h3>Montos sin moneda</h3><p>Escribe todo en tu moneda (bolivianos, pesos, soles, dólares) y el resultado sale en la misma.</p></div>
+    </div>

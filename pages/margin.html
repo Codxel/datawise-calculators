@@ -1,0 +1,64 @@
+<!--meta {
+ "title": "Profit margin and markup calculator, with break-even | DataWise Calculators",
+ "description": "Find the selling price from your cost and target margin or markup, convert margin to markup, and see how many units you must sell to break even. Free, formulas shown.",
+ "ogTitle": "Profit margin and markup calculator",
+ "ogDescription": "Price from cost and margin, margin vs markup, and your break-even point.",
+ "scripts": ["src/business/margin-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Margin vs markup, solved both ways</span>
+      <h1>Price it right: <span class="grad">margin, markup and break-even.</span></h1>
+      <p class="lead">Enter your cost and the price, margin or markup you have in mind. The calculator fills in the rest and shows why a 50% markup is only a 33% margin.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="margin-form" aria-label="Price">
+        <div class="grid">
+          <div class="field"><label for="cost">Cost per unit ($)</label><input id="cost" type="number" min="0" step="0.01" value="40"><span class="hint">Everything it costs you to make or buy one</span></div>
+          <div class="field"><label for="known">I know the</label>
+            <select id="known"><option value="margin" selected>Margin I want (%)</option><option value="markup">Markup I want (%)</option><option value="price">Selling price ($)</option></select></div>
+          <div class="field"><label for="knownValue">Value</label><input id="knownValue" type="number" step="0.01" value="40"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Result">
+        <p class="verdict" id="margin-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Selling price</div><div class="value" id="price">-</div></div>
+          <div class="stat"><div class="label">Profit per unit</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Margin</div><div class="value" id="marginOut">-</div></div>
+          <div class="stat"><div class="label">Markup</div><div class="value" id="markupOut">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="margin-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2 id="break-even">Break-even point</h2>
+    <div class="calc-layout">
+      <form class="card" id="be-form" aria-label="Break-even">
+        <div class="grid">
+          <div class="field"><label for="fixedCosts">Fixed costs per month ($)</label><input id="fixedCosts" type="number" min="0" value="3000"><span class="hint">Rent, salaries, software, loan payments</span></div>
+          <div class="field"><label for="pricePerUnit">Price per unit ($)</label><input id="pricePerUnit" type="number" min="0" step="0.01" value="66.67"></div>
+          <div class="field"><label for="variableCostPerUnit">Variable cost per unit ($)</label><input id="variableCostPerUnit" type="number" min="0" step="0.01" value="40"></div>
+          <div class="field"><label for="targetProfit">Target profit per month ($, optional)</label><input id="targetProfit" type="number" min="0" value="0"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Break-even result">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Units to break even</div><div class="value" id="be-units">-</div></div>
+          <div class="stat"><div class="label">Revenue to break even</div><div class="value" id="be-revenue">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="be-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Margin or markup?</h2>
+    <div class="grid grid-2">
+      <div class="card prose">
+        <p><strong>Margin</strong> is profit as a share of the price: <span class="formula">margin = (price − cost) ÷ price</span>. <strong>Markup</strong> is profit as a share of the cost: <span class="formula">markup = (price − cost) ÷ cost</span>.</p>
+        <p>To hit a margin: <span class="formula">price = cost ÷ (1 − margin)</span>. To apply a markup: <span class="formula">price = cost × (1 + markup)</span>. Break-even units = fixed costs ÷ (price − variable cost).</p>
+        <p>Pricing custom furniture or woodwork? The <a href="{{root}}furniture/">furniture quote calculator</a> adds materials, labor hours and overhead first.</p>
+      </div>
+      <div class="card">
+        <table class="result-table"><thead><tr><th>Margin</th><th>Same as markup</th></tr></thead><tbody id="convert-rows"></tbody></table>
+      </div>
+    </div>
