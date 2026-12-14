@@ -22,7 +22,7 @@
 <body>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DW</span>DataWise<span class="hide-xs"> Calculators</span></a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
       <nav class="site-nav" aria-label="Main">
         <a href="llm/">Local LLM planner</a>
         <a href="furniture/">Job pricing</a>
@@ -45,7 +45,7 @@
       <section class="readout" aria-labelledby="ro-title">
         <h2 id="ro-title">Best local AI model for your graphics card</h2>
         <div class="controls">
-          <div class="field"><label for="ro-gpu">Graphics card</label><select id="ro-gpu"></select></div>
+          <div class="field"><label for="ro-gpu">Graphics card</label><select id="ro-gpu"><option>NVIDIA RTX 5080</option></select></div>
           <div class="field"><label for="ro-use">Main use</label>
             <select id="ro-use">
               <option value="general">Chat and writing</option>
@@ -56,12 +56,12 @@
           </div>
         </div>
         <div aria-live="polite">
-          <p class="readout-model" id="ro-model">Loading the planner</p>
-          <p class="readout-sub" id="ro-sub">&nbsp;</p>
+          <p class="readout-model" id="ro-model">Qwen3.8 27B</p>
+          <p class="readout-sub" id="ro-sub">Q3_K_M quantization, runs fully on the GPU</p>
           <div class="readings">
-            <span class="k">Graphics memory used</span><span class="v" id="ro-mem">-</span>
-            <div class="fit-bar" aria-hidden="true"><span id="ro-bar" style="width:0%"></span></div>
-            <span class="k">Estimated speed</span><span class="v" id="ro-speed">-</span>
+            <span class="k">Graphics memory used</span><span class="v" id="ro-mem">14.5 of 15.2 GB</span>
+            <div class="fit-bar" aria-hidden="true"><span id="ro-bar" style="width:95.4%"></span></div>
+            <span class="k">Estimated speed</span><span class="v" id="ro-speed">about 51 tokens/s</span>
           </div>
         </div>
         <p class="note">Assumes 32 GB of DDR5 RAM, a 16K token context and Windows. Speeds are estimates within about 25%. <a href="llm/">Change any of these in the full planner</a>.</p>
