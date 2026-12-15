@@ -13,8 +13,8 @@ const TODAY = '2026-12-14';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const UI = {
-  en: { all: 'All calculators', other: 'Español', otherLang: 'es', source: 'Source on GitHub', madeBy: 'made by', license: 'MIT licensed', footerTitle: 'All calculators' },
-  es: { all: 'Todas las calculadoras', other: 'English', otherLang: 'en', source: 'Código en GitHub', madeBy: 'hecho por', license: 'licencia MIT', footerTitle: 'Todas las calculadoras' },
+  en: { all: 'All calculators', allShort: 'Calculators', other: 'Español', otherLang: 'es', source: 'Source on GitHub', madeBy: 'made by', license: 'MIT licensed', footerTitle: 'All calculators' },
+  es: { all: 'Todas las calculadoras', allShort: 'Calculadoras', other: 'English', otherLang: 'en', source: 'Código en GitHub', madeBy: 'hecho por', license: 'licencia MIT', footerTitle: 'Todas las calculadoras' },
 };
 
 function readFragment(name) {
@@ -102,9 +102,9 @@ function layout({ lang, path, meta, body, tool }) {
 <body>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="${homeHref}"><span class="brand-mark" aria-hidden="true">${SITE.mark}</span><span>${SITE.short}<span class="hide-xs"> Calculators</span></span></a>
+      <a class="brand" href="${homeHref}"><span class="brand-mark" aria-hidden="true">${SITE.mark}</span><span>${SITE.name}</span></a>
       <nav class="site-nav" aria-label="${lang === 'es' ? 'Principal' : 'Main'}">
-        <a href="${homeHref}"${current(homeHref)}>${ui.all}</a>
+        <a href="${homeHref}"${current(homeHref)}><span class="hide-xs">${ui.all}</span><span class="show-xs">${ui.allShort}</span></a>
         <a href="${otherHref}" lang="${ui.otherLang}" hreflang="${ui.otherLang}">${ui.other}</a>
         <a class="hide-sm" href="${SITE.repo}">GitHub</a>
       </nav>

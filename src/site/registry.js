@@ -5,9 +5,9 @@
  */
 
 export const SITE = {
-  name: 'DataWise Calculators',
-  short: 'DataWise',
-  mark: 'DW',
+  name: 'SmartestCalculator',
+  short: 'SmartestCalculator',
+  mark: 'SC',
   url: 'https://codxel.github.io/datawise-calculators/',
   repo: 'https://github.com/Codxel/datawise-calculators',
   author: 'Codxel',

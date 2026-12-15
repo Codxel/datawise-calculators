@@ -1,6 +1,6 @@
 <div align="center">
 
-# DataWise Calculators
+# SmartestCalculator
 
 **A universal calculator: 16 open-source browser tools with the math shown, plus a search box that also does arithmetic.**
 
@@ -17,11 +17,11 @@
 
 </div>
 
-![DataWise Calculators home page](docs/screenshots/home.png)
+![SmartestCalculator home page](docs/screenshots/home.png)
 
 ## Overview
 
-DataWise Calculators is a set of static, privacy-friendly web tools that turn specs and cost inputs into clear decisions. All of the computation runs client-side, there is no backend, and every formula is documented and unit tested.
+SmartestCalculator is a set of static, privacy-friendly web tools that turn specs and cost inputs into clear decisions. All of the computation runs client-side, there is no backend, and every formula is documented and unit tested.
 
 The home page works as one **universal calculator**: type to filter every tool by name or keyword (accent-insensitive, in English or Spanish), or type an expression such as `15% of 240`, `1500 + 13%` or `sqrt(2) * 3` and get the answer in place. Expressions go through a small recursive-descent parser in [`src/site/expr.js`](src/site/expr.js); nothing is passed to `eval`.
 

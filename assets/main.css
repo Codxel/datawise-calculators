@@ -333,6 +333,9 @@ details p { margin: 8px 0 0; }
   .tool-row { grid-template-columns: 1fr 1fr; }
   .tool-row > :first-child { grid-column: 1 / -1; }
 }
+@media (min-width: 561px) {
+  .show-xs { display: none; }
+}
 @media (max-width: 560px) {
   .hide-xs { display: none; }
   .readout .controls, .tool-row, .more-list li, .formulas { grid-template-columns: 1fr; }
