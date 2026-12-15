@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debt payoff calculator: snowball vs avalanche | SmartestCalculator</title>
+  <meta name="description" content="List your credit cards and loans to see your debt-free date, total interest and payoff order with the snowball and avalanche methods, compared with minimum payments.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/debt-payoff/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/debt-payoff/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/deudas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Debt payoff calculator: snowball vs avalanche">
+  <meta property="og:description" content="Your debt-free date and total interest with each payoff strategy, side by side.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/debt-payoff/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Debt payoff calculator: snowball vs avalanche","url":"https://codxel.github.io/datawise-calculators/debt-payoff/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../"><span class="hide-xs">All calculators</span><span class="show-xs">Calculators</span></a>
+        <a href="../es/deudas/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Snowball, avalanche and minimums, side by side</span>
+      <h1>When will you be debt-free, <span class="grad">and which method gets you there cheaper?</span></h1>
+      <p class="lead">List each debt with its balance, interest rate and minimum payment. Add what you can pay on top each month and compare the snowball and avalanche plans.</p>
+    </section>
+
+    <form class="card" id="debt-form" aria-label="Your debts">
+      <div class="debt-rows" id="debt-rows"></div>
+      <div class="actions"><button type="button" class="btn secondary" id="add-debt">+ Add a debt</button></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="field"><label for="extra">Extra payment per month ($)</label><input id="extra" type="number" min="0" step="10" value="200"><span class="hint">On top of all the minimums</span></div>
+        <div class="field"><label for="strategy">Show details for</label>
+          <select id="strategy"><option value="avalanche" selected>Avalanche (highest APR first)</option><option value="snowball">Snowball (smallest balance first)</option><option value="minimum">Minimum payments only</option></select></div>
+      </div>
+    </form>
+
+    <section class="card" aria-live="polite" aria-label="Plan" style="margin-top:20px">
+      <p class="verdict" id="debt-verdict"></p>
+      <div class="stats">
+        <div class="stat primary"><div class="label">Debt-free in</div><div class="value" id="debt-free">-</div></div>
+        <div class="stat"><div class="label">Total interest</div><div class="value" id="interest">-</div></div>
+        <div class="stat"><div class="label">Paid each month</div><div class="value" id="budget">-</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="result-table">
+          <thead><tr><th>Strategy</th><th class="num">Time</th><th class="num">Interest</th><th class="num">Total paid</th></tr></thead>
+          <tbody id="strategy-rows"></tbody>
+        </table>
+      </div>
+      <p class="section-note" id="order"></p>
+      <div class="curve" id="curve" aria-hidden="true"></div>
+      <p class="section-note">Total balance over time, one bar per quarter.</p>
+    </section>
+
+    <aside class="callout">
+      <div>
+        <h3>Want to track it month by month?</h3>
+        <p>The Debt Payoff Planner spreadsheet does this math in Excel or Google Sheets and lets you log each payment.</p>
+      </div>
+      <a class="btn" href="https://ustarez.gumroad.com/l/debt-payoff-planner" rel="noopener">Get the planner ($5)</a>
+    </aside>
+
+    <h2>Snowball or avalanche?</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Avalanche</h3><p>Put every extra dollar on the highest interest rate first. It always costs the least interest.</p></div>
+      <div class="card prose"><h3>Snowball</h3><p>Pay the smallest balance first. You close accounts sooner, which keeps many people going. It usually costs a little more.</p></div>
+      <div class="card prose"><h3>Rollover</h3><p>When a debt is paid off, its minimum payment moves to the next target, so the monthly amount you pay never drops.</p></div>
+      <div class="card prose"><h3>The math</h3><p>Each month: <span class="formula">interest = balance × APR ÷ 12</span>, then minimums on every debt, then the extra on the target debt.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/debt/payoff-ui.js"></script>
+</body>
+</html>

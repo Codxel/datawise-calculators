@@ -1,9 +1,11 @@
 // Verifies that every relative href/src in the HTML pages points to a file in the repo.
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { TOOLS } from '../src/site/registry.js';
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
-const pages = ['index.html', 'llm/index.html', 'furniture/index.html'];
+// Every generated page: the two hubs plus each calculator in the registry.
+const pages = ['index.html', 'es/index.html', ...TOOLS.map((t) => `${t.path}index.html`)];
 let broken = 0;
 
 for (const page of pages) {

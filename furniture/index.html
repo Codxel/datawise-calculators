@@ -3,31 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom furniture pricing calculator: price a woodworking job | DataWise Calculators</title>
+  <title>Custom furniture pricing calculator: price a woodworking job | SmartestCalculator</title>
   <meta name="description" content="Free calculator to price custom furniture and cabinet jobs: materials with waste, labor, shop overhead and target margin. See your price, profit, deposit and profit per hour.">
   <link rel="canonical" href="https://codxel.github.io/datawise-calculators/furniture/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Custom furniture pricing calculator">
   <meta property="og:description" content="Price woodworking jobs with real margins, overhead and deposits.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/furniture/">
   <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/furniture-pricing.png">
   <meta name="theme-color" content="#14261f">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Custom furniture job pricing","url":"https://codxel.github.io/datawise-calculators/furniture/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">DW</span><span>DataWise<span class="hide-xs"> Calculators</span></span></a>
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="../llm/">Local LLM planner</a>
-        <a href="./" aria-current="page">Job pricing</a>
+        <a href="../"><span class="hide-xs">All calculators</span><span class="show-xs">Calculators</span></a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
         <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+<section class="hero">
       <span class="eyebrow">Margin-based pricing</span>
       <h1>Price custom furniture <span class="grad">without guessing</span></h1>
       <p class="lead">Cover materials, every hour of work, shop overhead and the profit you want. Change any number and the quote updates instantly.</p>
@@ -87,11 +90,20 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>DataWise Calculators · MIT licensed</span>
-      <span><a href="https://github.com/Codxel/datawise-calculators/blob/main/src/furniture/pricing.js">View the pricing source</a></span>
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
     </div>
   </footer>
-
   <script type="module" src="../src/furniture/ui.js"></script>
 </body>
 </html>

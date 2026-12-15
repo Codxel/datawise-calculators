@@ -1,0 +1,40 @@
+<!--meta {
+ "title": "Standard deviation calculator: mean, variance, median | SmartestCalculator",
+ "description": "Paste a list of numbers to get the sample and population standard deviation, variance, mean, median, range, standard error and z-scores, with the steps shown.",
+ "ogTitle": "Standard deviation calculator",
+ "ogDescription": "Sample and population standard deviation, variance, mean and more from any list of numbers.",
+ "scripts": ["src/stats/describe-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Paste from a spreadsheet, a CSV or plain text</span>
+      <h1>Standard deviation, <span class="grad">and every summary next to it.</span></h1>
+      <p class="lead">Paste numbers separated by commas, spaces or new lines. You get the sample and population standard deviation, variance, mean, median and the z-score of any value.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="sd-form" aria-label="Data">
+        <div class="field">
+          <label for="data">Your numbers</label>
+          <textarea id="data" rows="8">12, 15, 11, 18, 14, 16, 13, 20, 15, 17</textarea>
+          <span class="hint" id="parsed">-</span>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="value">z-score of a value (optional)</label><input id="value" type="number" step="any" value="20"></div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Summary">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Sample standard deviation (s)</div><div class="value" id="sampleSd">-</div></div>
+          <div class="stat"><div class="label">Population (σ)</div><div class="value" id="popSd">-</div></div>
+          <div class="stat"><div class="label">Mean</div><div class="value" id="mean">-</div></div>
+          <div class="stat"><div class="label">Count</div><div class="value" id="count">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="sd-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Sample or population?</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Sample (s)</h3><p>Use it when your numbers are part of a larger group, which is almost always. <span class="formula">s = √(Σ(x − x̄)² ÷ (n − 1))</span></p></div>
+      <div class="card prose"><h3>Population (σ)</h3><p>Use it only when you have every member of the group. <span class="formula">σ = √(Σ(x − μ)² ÷ n)</span></p></div>
+      <div class="card prose"><h3>Standard error</h3><p>How far the sample mean is likely to be from the true mean: <span class="formula">SE = s ÷ √n</span>. Use it for confidence intervals.</p></div>
+      <div class="card prose"><h3>z-score</h3><p>How many standard deviations a value sits from the mean: <span class="formula">z = (x − x̄) ÷ s</span>. Beyond ±2 is unusual in a roughly normal set.</p></div>
+    </div>

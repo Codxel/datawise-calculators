@@ -1,0 +1,40 @@
+<!--meta {
+ "title": "CPM calculator: cost per thousand impressions, CPC and CTR | SmartestCalculator",
+ "description": "Enter any two of ad spend, impressions and CPM to find the third, plus cost per click and click-through rate. Works for Meta, Google, YouTube, TikTok and newsletter ads.",
+ "ogTitle": "CPM calculator",
+ "ogDescription": "Spend, impressions or CPM from the other two, plus CPC and CTR.",
+ "scripts": ["src/creator/cpm-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Any two values in, the third out</span>
+      <h1>CPM, impressions or budget: <span class="grad">solve for the one you are missing.</span></h1>
+      <p class="lead">Leave one of the first three fields empty. Add clicks to see cost per click and click-through rate.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="cpm-form" aria-label="Campaign">
+        <div class="grid">
+          <div class="field"><label for="cost">Ad spend ($)</label><input id="cost" type="number" min="0" step="0.01" value="500"></div>
+          <div class="field"><label for="impressions">Impressions</label><input id="impressions" type="number" min="0" value="80000"></div>
+          <div class="field"><label for="cpm">CPM ($ per 1,000 impressions)</label><input id="cpm" type="number" min="0" step="0.01" value=""><span class="hint">Leave empty to calculate it</span></div>
+          <div class="field"><label for="clicks">Clicks (optional)</label><input id="clicks" type="number" min="0" value="960"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Result">
+        <p class="verdict" id="cpm-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label" id="solvedLabel">CPM</div><div class="value" id="solved">-</div></div>
+          <div class="stat"><div class="label">Cost per click</div><div class="value" id="cpc">-</div></div>
+          <div class="stat"><div class="label">Click-through rate</div><div class="value" id="ctr">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="cpm-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Formulas</h2>
+    <div class="grid">
+      <div class="card prose"><h3>CPM</h3><p><span class="formula">CPM = spend ÷ impressions × 1,000</span></p></div>
+      <div class="card prose"><h3>Impressions</h3><p><span class="formula">impressions = spend ÷ CPM × 1,000</span></p></div>
+      <div class="card prose"><h3>CPC and CTR</h3><p><span class="formula">CPC = spend ÷ clicks</span> and <span class="formula">CTR = clicks ÷ impressions</span></p></div>
+      <div class="card prose"><h3>Creator side</h3><p>Advertisers pay CPM; YouTube creators earn RPM, roughly 55% of it spread over all views. See the <a href="{{root}}youtube-earnings/">YouTube earnings calculator</a>.</p></div>
+    </div>

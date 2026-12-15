@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadoras gratis en español: deudas, margen, tarifa freelance | SmartestCalculator</title>
+  <meta name="description" content="Calculadoras gratis que funcionan en tu navegador: pagar deudas, margen de ganancia y markup, tarifa por hora freelance y sueldo neto. O escribe cualquier cuenta.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/es/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SmartestCalculator en español">
+  <meta property="og:description" content="Un buscador para todas las calculadoras, y para cualquier cuenta que escribas.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/es/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SmartestCalculator","url":"https://codxel.github.io/datawise-calculators/es/","inLanguage":"es","author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../es/"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../es/" aria-current="page"><span class="hide-xs">Todas las calculadoras</span><span class="show-xs">Calculadoras</span></a>
+        <a href="../" lang="en" hreflang="en">English</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="finder" aria-labelledby="finder-title">
+      <h1 id="finder-title">Todas las calculadoras, con la fórmula a la vista.</h1>
+      <p class="lead">Busca una calculadora o escribe una cuenta como <button type="button" class="example" data-q="15% de 240">15% de 240</button> o <button type="button" class="example" data-q="1500 + 13%">1500 + 13%</button> y ve el resultado aquí mismo.</p>
+      <form class="finder-box" role="search" action="#" id="finder-form">
+        <label class="visually-hidden" for="q">Busca calculadoras o escribe una cuenta</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Prueba “deudas”, “margen”, “sueldo” o 2^10 × 3" aria-describedby="finder-status">
+      </form>
+      <output class="calc-result" id="calc-result" for="q" hidden><span class="calc-eq">=</span> <span id="calc-value"></span></output>
+      <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
+      <p class="finder-status" id="finder-status" aria-live="polite"></p>
+    </section>
+
+    <div class="catalog" id="catalog">
+    <section class="catalog-group" data-category="ai">
+      <h3>IA y hardware</h3>
+      <ul>
+        <li class="catalog-item" data-id="llm" data-lang="en" data-search="which local llm can my pc run? local llm planner vram gpu ollama llama local ai model memory tokens per second ai and hardware ia y hardware">
+          <a href="../llm/">Which local LLM can my PC run?</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Ranks 38 open models for your GPU and RAM, with speed estimates and Ollama, llama.cpp and LM Studio settings.</p>
+        </li>
+        <li class="catalog-item" data-id="ai-cost" data-lang="en" data-search="ai api cost calculator and token counter ai api cost vs local llm token counter openai anthropic claude gpt gemini price pricing api cost tokens ai and hardware ia y hardware">
+          <a href="../ai-cost/">AI API cost calculator and token counter</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Monthly cost of Claude, GPT, Gemini and DeepSeek for your workload, and when a local GPU pays for itself.</p>
+        </li>
+        <li class="catalog-item" data-id="bottleneck" data-lang="en" data-search="cpu and gpu bottleneck calculator bottleneck check cpu gpu bottleneck pc build gaming fps graphics card processor ai and hardware ia y hardware">
+          <a href="../bottleneck/">CPU and GPU bottleneck calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>See which part limits your frame rate at 1080p, 1440p and 4K, and what upgrade would balance it.</p>
+        </li>
+        <li class="catalog-item" data-id="psu" data-lang="en" data-search="power supply (psu) wattage and electricity cost calculator psu and power cost psu power supply wattage watts electricity cost pc power consumption kwh ai and hardware ia y hardware">
+          <a href="../psu/">Power supply (PSU) wattage and electricity cost calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>The PSU size your build needs and what it costs to run each month.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="data">
+      <h3>Datos y estadística</h3>
+      <ul>
+        <li class="catalog-item" data-id="ab-test" data-lang="en" data-search="a/b test significance and sample size calculator a/b test calculator ab test split test statistical significance p value sample size conversion rate experiment data and statistics datos y estadística">
+          <a href="../ab-test/">A/B test significance and sample size calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Check whether a test result is real, and how many visitors you need before you start.</p>
+        </li>
+        <li class="catalog-item" data-id="standard-deviation" data-lang="en" data-search="standard deviation calculator standard deviation standard deviation variance mean median average z score statistics data and statistics datos y estadística">
+          <a href="../standard-deviation/">Standard deviation calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Paste numbers to get the mean, median, sample and population standard deviation, variance and z-scores.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="money">
+      <h3>Dinero y deudas</h3>
+      <ul>
+        <li class="catalog-item" data-id="deudas" data-lang="es" data-search="calculadora para pagar deudas: bola de nieve o avalancha pagar deudas deudas pagar tarjeta de credito prestamo interes bola de nieve avalancha money and debt dinero y deudas">
+          <a href="../es/deudas/">Calculadora para pagar deudas: bola de nieve o avalancha</a>
+          <p>Cuándo terminas de pagar, cuánto interés pagas y en qué orden conviene pagar.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="business">
+      <h3>Negocio y precios</h3>
+      <ul>
+        <li class="catalog-item" data-id="margen" data-lang="es" data-search="calculadora de margen de ganancia y markup margen y markup margen de ganancia utilidad markup precio de venta costo punto de equilibrio business and pricing negocio y precios">
+          <a href="../es/margen/">Calculadora de margen de ganancia y markup</a>
+          <p>Precio desde el costo y el margen, margen a markup y punto de equilibrio.</p>
+        </li>
+        <li class="catalog-item" data-id="furniture" data-lang="en" data-search="custom furniture job pricing furniture job pricing furniture woodworking cabinet quote job pricing carpenter business and pricing negocio y precios">
+          <a href="../furniture/">Custom furniture job pricing</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Price a woodworking or cabinet job from materials, hours, overhead and the margin you want.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="work">
+      <h3>Trabajo y sueldo</h3>
+      <ul>
+        <li class="catalog-item" data-id="tarifa-freelance" data-lang="es" data-search="calculadora de tarifa por hora freelance y sueldo neto tarifa freelance tarifa por hora freelance sueldo neto salario independiente upwork fiverr cuanto cobrar work and pay trabajo y sueldo">
+          <a href="../es/tarifa-freelance/">Calculadora de tarifa por hora freelance y sueldo neto</a>
+          <p>La tarifa que cubre impuestos, gastos, vacaciones y comisiones de Upwork o Fiverr, y tu sueldo neto.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="catalog-group" data-category="creators">
+      <h3>Creadores y vendedores</h3>
+      <ul>
+        <li class="catalog-item" data-id="fees" data-lang="en" data-search="paypal, ebay and etsy fee calculator seller fees paypal fee ebay fee etsy fee seller marketplace commission creators and sellers creadores y vendedores">
+          <a href="../fees/">PayPal, eBay and Etsy fee calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>What PayPal, eBay and Etsy keep from a sale, what you take home, and what to charge.</p>
+        </li>
+        <li class="catalog-item" data-id="cpm" data-lang="en" data-search="cpm calculator cpm calculator cpm cost per mille thousand impressions ads advertising cpc ctr creators and sellers creadores y vendedores">
+          <a href="../cpm/">CPM calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Find cost, impressions or CPM from the other two, plus CTR and cost per click.</p>
+        </li>
+        <li class="catalog-item" data-id="youtube-earnings" data-lang="en" data-search="youtube earnings calculator youtube earnings youtube money earnings rpm adsense views shorts income creator creators and sellers creadores y vendedores">
+          <a href="../youtube-earnings/">YouTube earnings calculator</a> <span class="lang-tag" lang="en">EN</span>
+          <p>Estimate monthly AdSense income from views, niche RPM and Shorts.</p>
+        </li>
+      </ul>
+    </section>
+    </div>
+    <p class="empty-note" id="empty-note" hidden>Todavía no hay una calculadora para eso. <a href="https://github.com/Codxel/datawise-calculators/issues/new">Pídela en GitHub</a>.</p>
+
+    <h2 class="section-head">Cómo se calculan los números</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Precio desde un margen objetivo</span><span class="eq">costo ÷ (1 − margen)</span></div>
+      <div class="formula-line"><span class="what">Markup equivalente</span><span class="eq">margen ÷ (1 − margen)</span></div>
+      <div class="formula-line"><span class="what">Interés de una deuda cada mes</span><span class="eq">saldo × tasa anual ÷ 12</span></div>
+      <div class="formula-line"><span class="what">Tarifa por hora freelance</span><span class="eq">(ingreso ÷ (1 − impuesto) + gastos) ÷ (1 − comisión) ÷ horas facturables</span></div>
+    </div>
+    <p class="method-note">Los cálculos son JavaScript simple, separados de la página y con pruebas automáticas. Nada de lo que escribes sale de tu navegador: no hay servidor, ni cookies, ni analítica. <a href="https://github.com/Codxel/datawise-calculators">Mira el código en GitHub</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Todas las calculadoras">
+        
+        
+        <div><h4>Dinero y deudas</h4><ul><li><a href="../es/deudas/">Pagar deudas</a></li></ul></div>
+        <div><h4>Negocio y precios</h4><ul><li><a href="../es/margen/">Margen y markup</a></li></ul></div>
+        <div><h4>Trabajo y sueldo</h4><ul><li><a href="../es/tarifa-freelance/">Tarifa freelance</a></li></ul></div>
+        
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, licencia MIT</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Código en GitHub</a>, hecho por <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/site/search.js"></script>
+</body>
+</html>

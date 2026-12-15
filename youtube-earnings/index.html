@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube money calculator: earnings by views and niche | SmartestCalculator</title>
+  <meta name="description" content="Estimate how much a YouTube channel earns per month and per year from long-form and Shorts views, using typical 2026 RPM ranges by niche. Formulas and sources explained.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/youtube-earnings/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube earnings calculator">
+  <meta property="og:description" content="Monthly and yearly AdSense earnings from views, niche and Shorts.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/youtube-earnings/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube earnings calculator","url":"https://codxel.github.io/datawise-calculators/youtube-earnings/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../"><span class="hide-xs">All calculators</span><span class="show-xs">Calculators</span></a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Typical RPM ranges by niche · 2025 to 2026 creator reports</span>
+      <h1>How much does a YouTube channel <span class="grad">make from its views?</span></h1>
+      <p class="lead">Pick a niche and enter monthly views. You get a low-to-high range of ad revenue for long videos and Shorts, after YouTube's share.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="yt-form" aria-label="Channel">
+        <div class="grid">
+          <div class="field"><label for="niche">Channel niche</label><select id="niche"></select></div>
+          <div class="field"><label for="monthlyViews">Long-form views per month</label><input id="monthlyViews" type="number" min="0" step="1000" value="100000"></div>
+          <div class="field"><label for="rpmLow">RPM low ($)</label><input id="rpmLow" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="rpmHigh">RPM high ($)</label><input id="rpmHigh" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="shortsViews">Shorts views per month</label><input id="shortsViews" type="number" min="0" step="10000" value="500000"></div>
+        </div>
+        <p class="section-note">The RPM fields fill in from the niche; change them if you know your own from YouTube Studio.</p>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Earnings">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Per month</div><div class="value" id="monthly">-</div></div>
+          <div class="stat"><div class="label">Per year</div><div class="value" id="yearly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="yt-rows"></tbody></table>
+        <p class="section-note">To join the YouTube Partner Program you need 1,000 subscribers plus 4,000 public watch hours in a year, or 10 million Shorts views in 90 days.</p>
+      </section>
+    </div>
+
+    <h2>How it is estimated</h2>
+    <div class="grid">
+      <div class="card prose"><h3>RPM, not CPM</h3><p>RPM is what you earn per 1,000 views after YouTube keeps 45% of long-form ad revenue. It counts views without ads, so it is lower than the CPM advertisers pay.</p></div>
+      <div class="card prose"><h3>The formula</h3><p><span class="formula">earnings = views ÷ 1,000 × RPM</span> for long videos plus the same for Shorts, at their much lower RPM ($0.03 to $0.08).</p></div>
+      <div class="card prose"><h3>Why the range is wide</h3><p>Audience country matters most: US, UK and Australian viewers pay several times more than others. Q4 pays more than January, and videos over 8 minutes can carry mid-roll ads.</p></div>
+      <div class="card prose"><h3>Beyond ads</h3><p>Sponsorships, affiliate links and your own products often earn more than AdSense. Price a sponsored post with the <a href="../cpm/">CPM calculator</a>.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/creator/youtube-ui.js"></script>
+</body>
+</html>

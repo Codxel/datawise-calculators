@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI API cost calculator and token counter: Claude, GPT, Gemini vs local | SmartestCalculator</title>
+  <meta name="description" content="Count tokens in your text and compare the monthly API cost of Claude, GPT, Gemini and DeepSeek for your workload. See when running a model on your own GPU pays for itself.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/ai-cost/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI API cost calculator and token counter">
+  <meta property="og:description" content="Monthly cost of every major AI API for your workload, and the break-even point of a local GPU.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/ai-cost/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI API cost calculator and token counter","url":"https://codxel.github.io/datawise-calculators/ai-cost/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../"><span class="hide-xs">All calculators</span><span class="show-xs">Calculators</span></a>
+        <a href="../es/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">13 models · prices checked December 14, 2026</span>
+      <h1>What will the AI API cost you, <span class="grad">and when does local win?</span></h1>
+      <p class="lead">Describe your workload once. See the monthly bill for Claude, GPT, Gemini and DeepSeek side by side, then compare it with buying a GPU and running an open model yourself.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="cost-form" aria-label="Workload">
+        <p class="fieldset-title">Count tokens (optional)</p>
+        <div class="field">
+          <label for="sample">Paste a typical prompt or answer</label>
+          <textarea id="sample" placeholder="Paste text here to estimate its tokens"></textarea>
+          <span class="hint" id="token-count">About 0 tokens</span>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" class="icon-btn" id="use-input">Use as input size</button>
+          <button type="button" class="icon-btn" id="use-output">Use as output size</button>
+        </div>
+
+        <p class="fieldset-title">Workload</p>
+        <div class="grid">
+          <div class="field"><label for="requestsPerDay">Requests per day</label><input id="requestsPerDay" type="number" min="0" value="500"></div>
+          <div class="field"><label for="inputTokens">Input tokens per request</label><input id="inputTokens" type="number" min="0" value="1500"><span class="hint">Prompt, instructions, documents</span></div>
+          <div class="field"><label for="outputTokens">Output tokens per request</label><input id="outputTokens" type="number" min="0" value="400"><span class="hint">The answer, including reasoning</span></div>
+          <div class="field"><label for="daysPerMonth">Days per month</label><input id="daysPerMonth" type="number" min="1" max="31" value="30"></div>
+        </div>
+
+        <p class="fieldset-title">Run it locally instead</p>
+        <div class="grid">
+          <div class="field"><label for="hardwareCost">Hardware cost ($)</label><input id="hardwareCost" type="number" min="0" value="1500"><span class="hint">GPU or whole PC you would buy</span></div>
+          <div class="field"><label for="lifeMonths">Useful life (months)</label><input id="lifeMonths" type="number" min="1" value="36"></div>
+          <div class="field"><label for="watts">Power while generating (W)</label><input id="watts" type="number" min="0" value="450"></div>
+          <div class="field"><label for="hoursPerDay">Busy hours per day</label><input id="hoursPerDay" type="number" min="0" max="24" step="0.5" value="4"></div>
+          <div class="field"><label for="pricePerKWh">Electricity ($ per kWh)</label><input id="pricePerKWh" type="number" min="0" step="0.01" value="0.17"></div>
+          <div class="field"><label for="compareModel">Compare with</label><select id="compareModel"></select></div>
+        </div>
+      </form>
+
+      <section class="card" aria-live="polite" aria-label="Costs">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Cheapest API per month</div><div class="value" id="cheapest">-</div></div>
+          <div class="stat"><div class="label">Tokens per month</div><div class="value" id="volume">-</div></div>
+          <div class="stat"><div class="label">Local cost per month</div><div class="value" id="local">-</div></div>
+          <div class="stat"><div class="label">Local pays back in</div><div class="value" id="payback">-</div></div>
+        </div>
+        <p class="verdict" id="verdict" style="margin-top:16px"></p>
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead><tr><th>Model</th><th class="num">Input $/1M</th><th class="num">Output $/1M</th><th class="num">Per month</th><th class="num">Per request</th></tr></thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <p class="section-note">Standard prices for short prompts, before batch or cache discounts (often 50 to 90% off repeated input). Check the provider's pricing page before you commit.</p>
+      </section>
+    </div>
+
+    <h2>How the comparison works</h2>
+    <div class="grid">
+      <div class="card prose"><h3>API cost</h3><p><span class="formula">requests × (input tokens × input price + output tokens × output price) ÷ 1,000,000</span>. Reasoning models bill their thinking as output, so count it in the output size.</p></div>
+      <div class="card prose"><h3>Token estimate</h3><p>English text averages about 4 characters or ¾ of a word per token. Code, numbers and other languages use more, so the range goes 30% higher.</p></div>
+      <div class="card prose"><h3>Local cost</h3><p>Electricity while the GPU is busy plus the hardware spread over its useful life. Payback = hardware cost ÷ (API bill − electricity).</p></div>
+      <div class="card prose"><h3>Quality is not equal</h3><p>Open models that fit one consumer GPU are closer to the small API tiers than to the flagships. Use the <a href="../llm/">local LLM planner</a> to see which model your card can run and how fast.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/ai-cost/ui.js"></script>
+</body>
+</html>

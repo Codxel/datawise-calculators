@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora para pagar deudas: bola de nieve o avalancha | SmartestCalculator</title>
+  <meta name="description" content="Anota tus tarjetas y préstamos para ver cuándo quedas libre de deudas, cuánto interés pagas y en qué orden, con los métodos bola de nieve y avalancha, frente a pagar solo mínimos.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/es/deudas/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/deudas/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/debt-payoff/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculadora para pagar deudas">
+  <meta property="og:description" content="Cuándo terminas de pagar y cuánto interés te cuesta cada estrategia, lado a lado.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/es/deudas/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora para pagar deudas: bola de nieve o avalancha","url":"https://codxel.github.io/datawise-calculators/es/deudas/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../es/"><span class="hide-xs">Todas las calculadoras</span><span class="show-xs">Calculadoras</span></a>
+        <a href="../../debt-payoff/" lang="en" hreflang="en">English</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Bola de nieve, avalancha y mínimos, lado a lado</span>
+      <h1>¿Cuándo terminas de pagar tus deudas, <span class="grad">y qué método te cuesta menos?</span></h1>
+      <p class="lead">Anota cada deuda con su saldo, interés anual y pago mínimo. Suma lo que puedes pagar de más cada mes y compara los planes bola de nieve y avalancha.</p>
+    </section>
+
+    <form class="card" id="debt-form" aria-label="Tus deudas">
+      <div class="debt-rows" id="debt-rows"></div>
+      <div class="actions"><button type="button" class="btn secondary" id="add-debt">+ Agregar deuda</button></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="field"><label for="extra">Pago extra al mes</label><input id="extra" type="number" min="0" step="10" value="200"><span class="hint">Además de todos los mínimos, en tu moneda</span></div>
+        <div class="field"><label for="strategy">Ver detalle de</label>
+          <select id="strategy"><option value="avalanche" selected>Avalancha (mayor interés primero)</option><option value="snowball">Bola de nieve (menor saldo primero)</option><option value="minimum">Solo pagos mínimos</option></select></div>
+      </div>
+    </form>
+
+    <section class="card" aria-live="polite" aria-label="Plan" style="margin-top:20px">
+      <p class="verdict" id="debt-verdict"></p>
+      <div class="stats">
+        <div class="stat primary"><div class="label">Libre de deudas en</div><div class="value" id="debt-free">-</div></div>
+        <div class="stat"><div class="label">Interés total</div><div class="value" id="interest">-</div></div>
+        <div class="stat"><div class="label">Pagas cada mes</div><div class="value" id="budget">-</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="result-table">
+          <thead><tr><th>Estrategia</th><th class="num">Tiempo</th><th class="num">Interés</th><th class="num">Total pagado</th></tr></thead>
+          <tbody id="strategy-rows"></tbody>
+        </table>
+      </div>
+      <p class="section-note" id="order"></p>
+      <div class="curve" id="curve" aria-hidden="true"></div>
+      <p class="section-note">Saldo total en el tiempo, una barra por trimestre.</p>
+    </section>
+
+    <h2>¿Bola de nieve o avalancha?</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Avalancha</h3><p>Pon todo el dinero extra en la deuda con el interés más alto. Siempre es la que menos interés cuesta.</p></div>
+      <div class="card prose"><h3>Bola de nieve</h3><p>Paga primero el saldo más chico. Cierras cuentas antes y eso motiva a mucha gente. Suele costar un poco más.</p></div>
+      <div class="card prose"><h3>Arrastre</h3><p>Cuando terminas una deuda, su pago mínimo pasa a la siguiente, así lo que pagas al mes nunca baja.</p></div>
+      <div class="card prose"><h3>La cuenta</h3><p>Cada mes: <span class="formula">interés = saldo × tasa anual ÷ 12</span>, luego los mínimos de todas, luego el extra a la deuda objetivo.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Todas las calculadoras">
+        
+        
+        <div><h4>Dinero y deudas</h4><ul><li><a href="../../es/deudas/">Pagar deudas</a></li></ul></div>
+        <div><h4>Negocio y precios</h4><ul><li><a href="../../es/margen/">Margen y markup</a></li></ul></div>
+        <div><h4>Trabajo y sueldo</h4><ul><li><a href="../../es/tarifa-freelance/">Tarifa freelance</a></li></ul></div>
+        
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, licencia MIT</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Código en GitHub</a>, hecho por <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../../src/debt/payoff-ui.js"></script>
+</body>
+</html>

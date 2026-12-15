@@ -1,0 +1,68 @@
+<!--meta {
+ "title": "A/B test significance and sample size calculator | SmartestCalculator",
+ "description": "Check whether your A/B test result is statistically significant (p-value, confidence interval, lift) and how many visitors you need before you start. Formulas shown.",
+ "ogTitle": "A/B test significance and sample size calculator",
+ "ogDescription": "Is the winner real? p-value, lift and confidence interval, plus the sample size you need.",
+ "scripts": ["src/stats/ab-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Two-proportion z-test · normal approximation</span>
+      <h1>Is your A/B test winner real, <span class="grad">or just noise?</span></h1>
+      <p class="lead">Enter visitors and conversions for each version to get the lift, the p-value and a confidence interval. Planning a test instead? The second calculator tells you how many visitors you need.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="sig-form" aria-label="Test results">
+        <p class="fieldset-title">Results so far</p>
+        <div class="grid">
+          <div class="field"><label for="visitorsA">Visitors, A (control)</label><input id="visitorsA" type="number" min="0" value="10000"></div>
+          <div class="field"><label for="conversionsA">Conversions, A</label><input id="conversionsA" type="number" min="0" value="300"></div>
+          <div class="field"><label for="visitorsB">Visitors, B (variant)</label><input id="visitorsB" type="number" min="0" value="10000"></div>
+          <div class="field"><label for="conversionsB">Conversions, B</label><input id="conversionsB" type="number" min="0" value="360"></div>
+          <div class="field"><label for="confidence">Confidence level</label>
+            <select id="confidence"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Significance">
+        <p class="verdict" id="sig-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Relative lift</div><div class="value" id="lift">-</div></div>
+          <div class="stat"><div class="label">p-value</div><div class="value" id="pvalue">-</div></div>
+          <div class="stat"><div class="label">Rate A</div><div class="value" id="rateA">-</div></div>
+          <div class="stat"><div class="label">Rate B</div><div class="value" id="rateB">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="sig-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2 id="sample-size">Sample size before you start</h2>
+    <div class="calc-layout">
+      <form class="card" id="size-form" aria-label="Test plan">
+        <div class="grid">
+          <div class="field"><label for="baselinePct">Current conversion rate (%)</label><input id="baselinePct" type="number" min="0" step="0.1" value="3"></div>
+          <div class="field"><label for="liftPct">Smallest lift worth detecting (%)</label><input id="liftPct" type="number" step="1" value="10"><span class="hint">Relative: 10 means 3% becomes 3.3%</span></div>
+          <div class="field"><label for="sizeConfidence">Confidence level</label>
+            <select id="sizeConfidence"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+          <div class="field"><label for="power">Statistical power</label>
+            <select id="power"><option value="80" selected>80%</option><option value="90">90%</option></select></div>
+          <div class="field"><label for="variants">Versions, including control</label><input id="variants" type="number" min="2" max="10" value="2"></div>
+          <div class="field"><label for="dailyVisitors">Visitors per day (optional)</label><input id="dailyVisitors" type="number" min="0" value="2000"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Sample size">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Visitors per version</div><div class="value" id="perVariant">-</div></div>
+          <div class="stat"><div class="label">Total visitors</div><div class="value" id="total">-</div></div>
+          <div class="stat"><div class="label">Days to run</div><div class="value" id="days">-</div></div>
+        </div>
+        <p class="section-note" id="size-note"></p>
+      </section>
+    </div>
+
+    <h2>The math</h2>
+    <div class="grid">
+      <div class="card prose"><h3>z-test</h3><p><span class="formula">z = (p<sub>B</sub> − p<sub>A</sub>) ÷ √(p̂(1 − p̂)(1/n<sub>A</sub> + 1/n<sub>B</sub>))</span> with the pooled rate p̂. The two-sided p-value is the chance of a gap this large if the versions were equal.</p></div>
+      <div class="card prose"><h3>Confidence interval</h3><p>The difference ± z<sub>crit</sub> × √(p<sub>A</sub>(1 − p<sub>A</sub>)/n<sub>A</sub> + p<sub>B</sub>(1 − p<sub>B</sub>)/n<sub>B</sub>). If it crosses zero, the test has not shown a difference.</p></div>
+      <div class="card prose"><h3>Sample size</h3><p><span class="formula">n = (z<sub>α/2</sub>√(2p̄(1 − p̄)) + z<sub>β</sub>√(p₁(1 − p₁) + p₂(1 − p₂)))² ÷ (p₂ − p₁)²</span> visitors per version.</p></div>
+      <div class="card prose"><h3>Do not peek and stop</h3><p>Decide the sample size first and stop only when you reach it. Stopping the moment a test looks significant inflates false winners. Run whole weeks so weekday and weekend traffic are both in.</p></div>
+    </div>
