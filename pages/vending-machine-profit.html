@@ -1,0 +1,76 @@
+<!--meta {
+ "title": "Vending machine profit calculator: income per machine and payback | SmartestCalculator",
+ "description": "How much do vending machines make? Enter items sold per day, price, product cost, location commission and machine cost to see monthly profit per route, margin and payback. Free, formulas shown.",
+ "ogTitle": "Vending machine profit calculator",
+ "ogDescription": "Items sold, price, product cost and commission in; monthly profit and payback out.",
+ "scripts": [
+  "src/business/profit-ui.js"
+ ]
+} -->
+    <section class="hero">
+      <span class="eyebrow">For new and growing vending routes</span>
+      <h1>How much do vending machines <span class="grad">really make?</span></h1>
+      <p class="lead">The example is a small route of about eight machines selling 40 items a day in total at $2 each. Change the sales, prices and location commission to see what a route earns and how long the machines take to pay off.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="biz-form" data-preset="vending" aria-label="Your business">
+        <div class="grid">
+          <div class="field"><label for="bizType">Type of business</label><select id="bizType"></select></div>
+          <div class="field"><label for="volume" id="volume-label">Customers per day</label><input id="volume" type="number" min="0" step="1"></div>
+          <div class="field"><label for="ticket" id="ticket-label">Average ticket ($)</label><input id="ticket" type="number" min="0" step="0.01"></div>
+          <div class="field"><label for="days">Days open per month</label><input id="days" type="number" min="0" step="1"></div>
+          <div class="field"><label for="cogsPct">Cost of goods and supplies (% of sales)</label><input id="cogsPct" type="number" min="0" step="0.1"><span class="hint">Ingredients, products, detergent, chemicals</span></div>
+          <div class="field"><label for="commissionPct">Commissions and royalties (% of sales)</label><input id="commissionPct" type="number" min="0" step="0.1"><span class="hint">Location commission, stylist commission, delivery apps, franchise fee</span></div>
+          <div class="field"><label for="cardPct">Card and payment fees (% of sales)</label><input id="cardPct" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="staffHours">Staff hours per day (all employees)</label><input id="staffHours" type="number" min="0" step="1"><span class="hint">Total paid hours, not counting yours</span></div>
+          <div class="field"><label for="wage">Hourly wage with payroll taxes ($)</label><input id="wage" type="number" min="0" step="0.5"></div>
+          <div class="field"><label for="rent">Rent per month ($)</label><input id="rent" type="number" min="0" step="50"><span class="hint">Or parking and commissary for a truck</span></div>
+          <div class="field"><label for="otherFixed">Other fixed costs per month ($)</label><input id="otherFixed" type="number" min="0" step="50"><span class="hint">Utilities, insurance, loan payments, software, marketing, repairs</span></div>
+          <div class="field"><label for="startup">Startup cost ($)</label><input id="startup" type="number" min="0" step="1000"><span class="hint">Equipment, build-out, first inventory</span></div>
+          <div class="field"><label for="ownerHours">Your hours per week</label><input id="ownerHours" type="number" min="0" step="1"></div>
+          <div class="field"><label for="taxPct">Income tax on profit (%)</label><input id="taxPct" type="number" min="0" step="0.5" value="0"><span class="hint">Optional; 0 shows profit before tax</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Profit per month">
+        <p class="verdict" id="biz-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Profit per month</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Sales per month</div><div class="value" id="revenue">-</div></div>
+          <div class="stat"><div class="label">Profit margin</div><div class="value" id="margin">-</div></div>
+          <div class="stat"><div class="label">You earn per hour</div><div class="value" id="hourly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="biz-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>What if sales change?</h2>
+    <div class="card table-wrap">
+      <table class="result-table" aria-label="Profit at different sales levels">
+        <thead><tr><th>Scenario</th><th class="num">Sales per day</th><th class="num">Revenue</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+        <tbody id="sens-rows"></tbody>
+      </table>
+      <p class="section-note">Rent, wages and other fixed costs stay the same when sales move, so profit swings much more than sales do.</p>
+    </div>
+
+    <h2>How the profit is worked out</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Sales per month</span><span class="eq">sales per day × average ticket × days open</span></div>
+      <div class="formula-line"><span class="what">Variable costs</span><span class="eq">sales × (cost of goods % + commissions % + card fees %)</span></div>
+      <div class="formula-line"><span class="what">Staff wages</span><span class="eq">staff hours per day × hourly wage × days open</span></div>
+      <div class="formula-line"><span class="what">Profit</span><span class="eq">sales − variable costs − wages − rent − other fixed costs</span></div>
+      <div class="formula-line"><span class="what">Break-even sales per day</span><span class="eq">(wages + rent + other fixed) ÷ (days open × ticket × (1 − variable %))</span></div>
+    </div>
+    <p class="method-note">Profit here is before the owner's own pay and before income tax, which is how most owners think about "what the business makes". Lenders and buyers call something close to it seller's discretionary earnings (SDE).</p>
+
+    <h2>Vending numbers worth knowing</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Sales per machine</h3><p>In a 2024 survey of 23 operators by The Hustle, a machine brought in $309 a month on average, with a range of $75 to $650. Location matters more than the machine.</p></div>
+      <div class="card prose"><h3>Product cost</h3><p>Operators typically buy stock in bulk and sell it at about twice the cost, so products take about 50% of sales.</p></div>
+      <div class="card prose"><h3>Location commission</h3><p>Many hosts ask for 10% to 25% of gross sales. Put it in "commissions". Card readers add about 3% plus a monthly fee per machine.</p></div>
+      <div class="card prose"><h3>Machine cost and your time</h3><p>New machines cost $3,000 to $8,000 or more; used ones can be far cheaper. Restocking trips are your hours, so check the hourly figure, and add fuel to fixed costs.</p></div>
+    </div>
+
+    <div class="card prose" style="margin-top:20px">
+      <p>Setting prices first? The <a href="{{root}}margin/">margin and markup calculator</a> turns a cost into a price. Other businesses: <a href="{{root}}business-profit/">any small business</a>, <a href="{{root}}coffee-shop-profit/">coffee shop</a>, <a href="{{root}}food-truck-profit/">food truck</a>, <a href="{{root}}laundromat-profit/">laundromat</a>, <a href="{{root}}vending-machine-profit/">vending machines</a>.</p>
+    </div>

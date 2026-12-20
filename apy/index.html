@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APY calculator: interest per day, week, month or any time | SmartestCalculator</title>
+  <meta name="description" content="See exactly how much a savings account, money market fund or crypto yield earns per second, hour, day, week or month at any APY, with interest reinvested or withdrawn. Converts APY to APR. Free, formulas shown.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/apy/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/apy/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/rendimiento-apy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="APY calculator: what you earn per day, week or any length of time">
+  <meta property="og:description" content="7% APY on $10,000 is how much per day? Per week? Per second? Pick any length of time.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/apy/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"APY calculator: interest per day, week, month or any time","url":"https://codxel.github.io/datawise-calculators/apy/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../"><span class="hide-xs">All calculators</span><span class="show-xs">Calculators</span></a>
+        <a href="../es/rendimiento-apy/" lang="es" hreflang="es">Español</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Daily, real-time and monthly interest, worked out exactly</span>
+      <h1>How much does your money earn <span class="grad">per day, per week, or right now?</span></h1>
+      <p class="lead">Enter your balance and the APY your bank, fund or app pays. Pick any length of time, from one second to ten years, and see the interest with it left in to compound or taken out as it arrives.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="apy-form" aria-label="Deposit and rate">
+        <div class="grid">
+          <div class="field"><label for="principal">Amount deposited ($)</label><input id="principal" type="number" min="0" step="100" value="10000"></div>
+          <div class="field"><label for="ratePct">Interest rate (%)</label><input id="ratePct" type="number" step="0.01" value="7"><span class="hint">As advertised, for example 4.5 or 7</span></div>
+          <div class="field"><label for="rateType">The rate is</label>
+            <select id="rateType"><option value="apy" selected>APY (annual percentage yield)</option><option value="apr">APR or nominal yearly rate</option></select></div>
+          <div class="field" id="compounding-field"><label for="compounding">Compounded</label>
+            <select id="compounding"><option value="continuous">Continuously (in real time)</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></div>
+          <div class="field"><label for="amount">For how long</label><input id="amount" type="number" min="0" step="any" value="1"></div>
+          <div class="field"><label for="unit">Time unit</label>
+            <select id="unit"><option value="second">Seconds</option><option value="minute">Minutes</option><option value="hour">Hours</option><option value="day">Days</option><option value="week" selected>Weeks</option><option value="month">Months</option><option value="quarter">Quarters</option><option value="year">Years</option></select></div>
+          <div class="field"><label for="reinvest">The interest is</label>
+            <select id="reinvest"><option value="yes" selected>Left in (it compounds)</option><option value="no">Taken out as it arrives</option></select></div>
+          <div class="field"><label for="target">Goal: earn this much ($, optional)</label><input id="target" type="number" min="0" step="1" value="100"><span class="hint">Shows how long it takes</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Interest earned">
+        <p class="verdict" id="apy-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Interest earned</div><div class="value" id="earned">-</div></div>
+          <div class="stat"><div class="label">Balance at the end</div><div class="value" id="balance">-</div></div>
+          <div class="stat"><div class="label">Per day</div><div class="value" id="perDay">-</div></div>
+          <div class="stat"><div class="label">Per month</div><div class="value" id="perMonth">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="apy-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Interest for every length of time</h2>
+    <div class="card table-wrap">
+      <table class="result-table">
+        <thead><tr><th>Period</th><th class="num">Interest left in</th><th class="num">Interest taken out</th></tr></thead>
+        <tbody id="period-rows"></tbody>
+      </table>
+      <p class="section-note">A month is 1/12 of a year and a day is 1/365. Over short periods the two columns are almost the same; they drift apart over years, because reinvested interest earns interest too.</p>
+    </div>
+
+    <h2>How the interest is worked out</h2>
+    <div class="grid">
+      <div class="card prose"><h3>APY already includes compounding</h3><p>APY is how much a balance grows in one year with the interest left in. So for any time <em>t</em> in years: <span class="formula">interest = amount × ((1 + APY)<sup>t</sup> − 1)</span>. One week is t = 7 ÷ 365.</p></div>
+      <div class="card prose"><h3>Taking the interest out</h3><p>If the account pays interest continuously and you move it out as it arrives, your balance never grows, so you earn the underlying rate: <span class="formula">interest = amount × ln(1 + APY) × t</span>. At 7% APY that rate is 6.77% a year.</p></div>
+      <div class="card prose"><h3>Why not just APY ÷ 365?</h3><p>Dividing the APY by 365 is a common shortcut, but it counts the compounding twice and slightly overstates daily interest. On $10,000 at 7% it says $1.92 a day; the exact figure is $1.85.</p></div>
+      <div class="card prose"><h3>APY vs APR</h3><p>An APR is a nominal rate before compounding. <span class="formula">APY = (1 + APR ÷ n)<sup>n</sup> − 1</span> for n compoundings a year, or e<sup>APR</sup> − 1 when interest is added continuously. Choose "APR" above to convert.</p></div>
+    </div>
+
+    <h2>Things to check before you count on the number</h2>
+    <div class="card prose">
+      <p><strong>Variable rates.</strong> Savings accounts, money market funds and on-chain yields change their rate, often without notice. The calculator assumes the rate stays fixed for the whole period.</p>
+      <p><strong>Taxes.</strong> Interest is usually taxable income. Multiply the result by (1 − your tax rate) for what you keep.</p>
+      <p><strong>Inflation and risk.</strong> A 7% yield in a currency or token that loses value can still lose you money. Bank deposits may be insured; funds, apps and crypto products often are not.</p>
+      <p>Paying down debt instead? A card at 24% APR costs far more than any savings yield earns. Compare with the <a href="../debt-payoff/">debt payoff calculator</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="All calculators">
+        <div><h4>AI and hardware</h4><ul><li><a href="../llm/">Local LLM planner</a></li><li><a href="../ai-cost/">AI API cost vs local</a></li><li><a href="../bottleneck/">Bottleneck check</a></li><li><a href="../psu/">PSU and power cost</a></li></ul></div>
+        <div><h4>Data and statistics</h4><ul><li><a href="../ab-test/">A/B test calculator</a></li><li><a href="../standard-deviation/">Standard deviation</a></li></ul></div>
+        <div><h4>Money and debt</h4><ul><li><a href="../debt-payoff/">Debt payoff</a></li><li><a href="../apy/">APY interest by period</a></li></ul></div>
+        <div><h4>Business and pricing</h4><ul><li><a href="../margin/">Margin and markup</a></li><li><a href="../furniture/">Furniture job pricing</a></li><li><a href="../business-profit/">Business profit</a></li><li><a href="../coffee-shop-profit/">Coffee shop profit</a></li><li><a href="../food-truck-profit/">Food truck profit</a></li><li><a href="../laundromat-profit/">Laundromat profit</a></li><li><a href="../vending-machine-profit/">Vending profit</a></li></ul></div>
+        <div><h4>Work and pay</h4><ul><li><a href="../freelance-rate/">Freelance rate</a></li></ul></div>
+        <div><h4>Creators and sellers</h4><ul><li><a href="../fees/">Seller fees</a></li><li><a href="../cpm/">CPM calculator</a></li><li><a href="../youtube-earnings/">YouTube earnings</a></li><li><a href="../tiktok-earnings/">TikTok earnings</a></li><li><a href="../twitch-earnings/">Twitch earnings</a></li><li><a href="../kick-earnings/">Kick earnings</a></li></ul></div>
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, MIT licensed</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Source on GitHub</a>, made by <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../src/savings/apy-ui.js"></script>
+</body>
+</html>

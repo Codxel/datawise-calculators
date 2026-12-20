@@ -1,0 +1,76 @@
+<!--meta {
+ "title": "Coffee shop profit calculator: monthly income, margin and break-even | SmartestCalculator",
+ "description": "How much does a coffee shop make? Enter customers per day, average ticket, food cost, staff, rent and startup cost to see monthly profit, margin, break-even cups and payback time. Free, formulas shown.",
+ "ogTitle": "Coffee shop profit calculator",
+ "ogDescription": "Customers, ticket, costs and rent in; monthly profit, break-even and payback out.",
+ "scripts": [
+  "src/business/profit-ui.js"
+ ]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Café owners and anyone writing a coffee shop business plan</span>
+      <h1>How much does a coffee shop <span class="grad">make a month?</span></h1>
+      <p class="lead">Start from a typical small café: about 230 customers a day at a $7 ticket. Change the traffic, prices, staff hours and rent to match your location and see profit, margin and how many customers a day you need to break even.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="biz-form" data-preset="coffee" aria-label="Your business">
+        <div class="grid">
+          <div class="field"><label for="bizType">Type of business</label><select id="bizType"></select></div>
+          <div class="field"><label for="volume" id="volume-label">Customers per day</label><input id="volume" type="number" min="0" step="1"></div>
+          <div class="field"><label for="ticket" id="ticket-label">Average ticket ($)</label><input id="ticket" type="number" min="0" step="0.01"></div>
+          <div class="field"><label for="days">Days open per month</label><input id="days" type="number" min="0" step="1"></div>
+          <div class="field"><label for="cogsPct">Cost of goods and supplies (% of sales)</label><input id="cogsPct" type="number" min="0" step="0.1"><span class="hint">Ingredients, products, detergent, chemicals</span></div>
+          <div class="field"><label for="commissionPct">Commissions and royalties (% of sales)</label><input id="commissionPct" type="number" min="0" step="0.1"><span class="hint">Location commission, stylist commission, delivery apps, franchise fee</span></div>
+          <div class="field"><label for="cardPct">Card and payment fees (% of sales)</label><input id="cardPct" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="staffHours">Staff hours per day (all employees)</label><input id="staffHours" type="number" min="0" step="1"><span class="hint">Total paid hours, not counting yours</span></div>
+          <div class="field"><label for="wage">Hourly wage with payroll taxes ($)</label><input id="wage" type="number" min="0" step="0.5"></div>
+          <div class="field"><label for="rent">Rent per month ($)</label><input id="rent" type="number" min="0" step="50"><span class="hint">Or parking and commissary for a truck</span></div>
+          <div class="field"><label for="otherFixed">Other fixed costs per month ($)</label><input id="otherFixed" type="number" min="0" step="50"><span class="hint">Utilities, insurance, loan payments, software, marketing, repairs</span></div>
+          <div class="field"><label for="startup">Startup cost ($)</label><input id="startup" type="number" min="0" step="1000"><span class="hint">Equipment, build-out, first inventory</span></div>
+          <div class="field"><label for="ownerHours">Your hours per week</label><input id="ownerHours" type="number" min="0" step="1"></div>
+          <div class="field"><label for="taxPct">Income tax on profit (%)</label><input id="taxPct" type="number" min="0" step="0.5" value="0"><span class="hint">Optional; 0 shows profit before tax</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Profit per month">
+        <p class="verdict" id="biz-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Profit per month</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Sales per month</div><div class="value" id="revenue">-</div></div>
+          <div class="stat"><div class="label">Profit margin</div><div class="value" id="margin">-</div></div>
+          <div class="stat"><div class="label">You earn per hour</div><div class="value" id="hourly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="biz-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>What if sales change?</h2>
+    <div class="card table-wrap">
+      <table class="result-table" aria-label="Profit at different sales levels">
+        <thead><tr><th>Scenario</th><th class="num">Sales per day</th><th class="num">Revenue</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+        <tbody id="sens-rows"></tbody>
+      </table>
+      <p class="section-note">Rent, wages and other fixed costs stay the same when sales move, so profit swings much more than sales do.</p>
+    </div>
+
+    <h2>How the profit is worked out</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Sales per month</span><span class="eq">sales per day × average ticket × days open</span></div>
+      <div class="formula-line"><span class="what">Variable costs</span><span class="eq">sales × (cost of goods % + commissions % + card fees %)</span></div>
+      <div class="formula-line"><span class="what">Staff wages</span><span class="eq">staff hours per day × hourly wage × days open</span></div>
+      <div class="formula-line"><span class="what">Profit</span><span class="eq">sales − variable costs − wages − rent − other fixed costs</span></div>
+      <div class="formula-line"><span class="what">Break-even sales per day</span><span class="eq">(wages + rent + other fixed) ÷ (days open × ticket × (1 − variable %))</span></div>
+    </div>
+    <p class="method-note">Profit here is before the owner's own pay and before income tax, which is how most owners think about "what the business makes". Lenders and buyers call something close to it seller's discretionary earnings (SDE).</p>
+
+    <h2>Coffee shop numbers worth knowing</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Cost of goods</h3><p>Coffee, milk, cups and food usually take 30% to 35% of sales. Drinks carry most of the margin; food and retail beans usually earn less per sale.</p></div>
+      <div class="card prose"><h3>Labor is the big lever</h3><p>Staff costs commonly run 24% to 40% of sales. A café open 14 hours a day with two people on shift already needs about 28 paid hours a day.</p></div>
+      <div class="card prose"><h3>What owners end up with</h3><p>In BizBuySell data for US coffee shops, average revenue was about $730,000 a year in 2021 with a 9% net margin after owner pay. Small shops often earn their owner far less.</p></div>
+      <div class="card prose"><h3>Traffic is everything</h3><p>Use the table above: 20% fewer customers can cut profit in half, because rent and wages do not shrink. Count foot traffic at your site at the hours you would open before signing a lease.</p></div>
+    </div>
+
+    <div class="card prose" style="margin-top:20px">
+      <p>Setting prices first? The <a href="{{root}}margin/">margin and markup calculator</a> turns a cost into a price. Other businesses: <a href="{{root}}business-profit/">any small business</a>, <a href="{{root}}coffee-shop-profit/">coffee shop</a>, <a href="{{root}}food-truck-profit/">food truck</a>, <a href="{{root}}laundromat-profit/">laundromat</a>, <a href="{{root}}vending-machine-profit/">vending machines</a>.</p>
+    </div>
