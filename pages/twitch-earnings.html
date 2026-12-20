@@ -1,0 +1,50 @@
+<!--meta {
+ "title": "Twitch money calculator: subs, Bits and ad revenue | SmartestCalculator",
+ "description": "Estimate how much a Twitch streamer makes per month from Tier 1, 2 and 3 subs, Prime subs, Bits and ads, with the 50/50, 60/40 and 70/30 Partner Plus splits. Formulas and assumptions explained.",
+ "ogTitle": "Twitch earnings calculator",
+ "ogDescription": "Monthly Twitch income from subs, Prime, Bits and ads at your revenue split.",
+ "scripts": ["src/creator/streams-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Subs, Prime, Bits and ads · 50/50, 60/40 and 70/30 splits</span>
+      <h1>How much does a Twitch streamer <span class="grad">make a month?</span></h1>
+      <p class="lead">Enter your subscribers, Bits and average viewers. The calculator applies your revenue split and shows what each income source adds up to, before taxes.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="twitch-form" aria-label="Your channel">
+        <div class="grid">
+          <div class="field"><label for="tier1">Tier 1 subs ($4.99)</label><input id="tier1" type="number" min="0" step="1" value="100"></div>
+          <div class="field"><label for="tier2">Tier 2 subs ($9.99)</label><input id="tier2" type="number" min="0" step="1" value="5"></div>
+          <div class="field"><label for="tier3">Tier 3 subs ($24.99)</label><input id="tier3" type="number" min="0" step="1" value="2"></div>
+          <div class="field"><label for="prime">Prime Gaming subs</label><input id="prime" type="number" min="0" step="1" value="30"></div>
+          <div class="field"><label for="splitPct">Your revenue split</label>
+            <select id="splitPct"><option value="50" selected>50% (standard)</option><option value="60">60% (Partner Plus)</option><option value="70">70% (Plus top level or contract)</option></select></div>
+          <div class="field"><label for="bits">Bits cheered per month</label><input id="bits" type="number" min="0" step="100" value="5000"><span class="hint">You get $0.01 per Bit</span></div>
+          <div class="field"><label for="avgViewers">Average viewers</label><input id="avgViewers" type="number" min="0" step="1" value="50"></div>
+          <div class="field"><label for="hours">Hours streamed per month</label><input id="hours" type="number" min="0" step="1" value="80"></div>
+          <div class="field"><label for="adMinutes">Ad minutes per hour</label><input id="adMinutes" type="number" min="0" step="0.5" value="3"></div>
+          <div class="field"><label for="adViewersPct">Viewers who see ads (%)</label><input id="adViewersPct" type="number" min="0" max="100" step="1" value="70"><span class="hint">Subscribers, Turbo users and ad blockers don't</span></div>
+          <div class="field"><label for="adRate">Ad pay per 1,000 impressions ($)</label><input id="adRate" type="number" min="0" step="0.25"><span class="hint">An estimate; your Creator Dashboard shows yours</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Earnings">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Per month</div><div class="value" id="monthly">-</div></div>
+          <div class="stat"><div class="label">Per year</div><div class="value" id="yearly">-</div></div>
+          <div class="stat"><div class="label">From subs</div><div class="value" id="subsOut">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="tw-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>How it is estimated</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Subscriptions</h3><p>Most streamers keep 50% of each sub. Partner Plus raises that to 60% after three straight months at 100 or more Plus points, and 70% at a higher level or under older contracts. <span class="formula">subs × price × split</span></p></div>
+      <div class="card prose"><h3>Regional prices</h3><p>The $4.99, $9.99 and $24.99 prices are US prices. Twitch sells subs for less in many countries, so a channel with a worldwide audience earns less per sub than shown.</p></div>
+      <div class="card prose"><h3>Bits</h3><p>Viewers buy Bits and cheer them in chat; the streamer gets one cent per Bit cheered, whatever the viewer paid for them.</p></div>
+      <div class="card prose"><h3>Ads</h3><p>Twitch does not publish what it pays per ad. The estimate counts two 30-second ads per ad minute for each viewer who sees ads, at the rate you enter. Use the number from your own dashboard once you have one.</p></div>
+    </div>
+    <div class="card prose" style="margin-top:20px">
+      <p>Thinking of moving? The <a href="{{root}}kick-earnings/">Kick earnings calculator</a> compares the same subscribers at Kick's 95% split. Also: <a href="{{root}}youtube-earnings/">YouTube</a> and <a href="{{root}}tiktok-earnings/">TikTok</a>.</p>
+    </div>

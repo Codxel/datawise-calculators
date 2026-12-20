@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de APY: intereses por día, semana, mes o cualquier plazo | SmartestCalculator</title>
+  <meta name="description" content="Calcula cuánto gana tu dinero por segundo, hora, día, semana o mes con cualquier APY, en cuentas de ahorro, fondos o billeteras que pagan intereses al instante. Con interés compuesto o retirado. Gratis, con fórmulas.">
+  <link rel="canonical" href="https://codxel.github.io/datawise-calculators/es/rendimiento-apy/">
+  <link rel="alternate" hreflang="es" href="https://codxel.github.io/datawise-calculators/es/rendimiento-apy/">
+  <link rel="alternate" hreflang="en" href="https://codxel.github.io/datawise-calculators/apy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculadora de APY: cuánto ganas por día, semana o cualquier plazo">
+  <meta property="og:description" content="¿Cuánto da 7% APY sobre 10,000 por día? ¿Por semana? ¿Por segundo? Elige cualquier plazo.">
+  <meta property="og:url" content="https://codxel.github.io/datawise-calculators/es/rendimiento-apy/">
+  <meta property="og:image" content="https://codxel.github.io/datawise-calculators/docs/screenshots/home.png">
+  <meta name="theme-color" content="#14261f">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de APY: intereses por día, semana o cualquier plazo","url":"https://codxel.github.io/datawise-calculators/es/rendimiento-apy/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Codxel","url":"https://github.com/Codxel"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true">SC</span><span>SmartestCalculator</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../es/"><span class="hide-xs">Todas las calculadoras</span><span class="show-xs">Calculadoras</span></a>
+        <a href="../../apy/" lang="en" hreflang="en">English</a>
+        <a class="hide-sm" href="https://github.com/Codxel/datawise-calculators">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+<section class="hero">
+      <span class="eyebrow">Intereses diarios, en tiempo real y mensuales, calculados con exactitud</span>
+      <h1>¿Cuánto gana tu dinero <span class="grad">por día, por semana o ahora mismo?</span></h1>
+      <p class="lead">Escribe tu saldo y el APY que paga tu banco, fondo o aplicación. Elige cualquier plazo, de un segundo a diez años, y mira los intereses si los dejas para que se capitalicen o si los retiras a medida que llegan.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="apy-form" aria-label="Depósito y tasa">
+        <div class="grid">
+          <div class="field"><label for="principal">Monto depositado</label><input id="principal" type="number" min="0" step="100" value="10000"><span class="hint">En cualquier moneda</span></div>
+          <div class="field"><label for="ratePct">Tasa de interés (%)</label><input id="ratePct" type="number" step="0.01" value="7"><span class="hint">La que anuncian, por ejemplo 4.5 o 7</span></div>
+          <div class="field"><label for="rateType">La tasa es</label>
+            <select id="rateType"><option value="apy" selected>APY o TEA (rendimiento anual efectivo)</option><option value="apr">TNA o APR (tasa nominal anual)</option></select></div>
+          <div class="field" id="compounding-field"><label for="compounding">Capitalización</label>
+            <select id="compounding"><option value="continuous">Continua (en tiempo real)</option><option value="daily" selected>Diaria</option><option value="weekly">Semanal</option><option value="monthly">Mensual</option><option value="quarterly">Trimestral</option><option value="yearly">Anual</option></select></div>
+          <div class="field"><label for="amount">Por cuánto tiempo</label><input id="amount" type="number" min="0" step="any" value="1"></div>
+          <div class="field"><label for="unit">Unidad de tiempo</label>
+            <select id="unit"><option value="second">Segundos</option><option value="minute">Minutos</option><option value="hour">Horas</option><option value="day">Días</option><option value="week" selected>Semanas</option><option value="month">Meses</option><option value="quarter">Trimestres</option><option value="year">Años</option></select></div>
+          <div class="field"><label for="reinvest">Los intereses</label>
+            <select id="reinvest"><option value="yes" selected>Se quedan (interés compuesto)</option><option value="no">Se retiran a medida que llegan</option></select></div>
+          <div class="field"><label for="target">Meta: ganar este monto (opcional)</label><input id="target" type="number" min="0" step="1" value="100"><span class="hint">Muestra cuánto tarda</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Intereses ganados">
+        <p class="verdict" id="apy-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Intereses ganados</div><div class="value" id="earned">-</div></div>
+          <div class="stat"><div class="label">Saldo al final</div><div class="value" id="balance">-</div></div>
+          <div class="stat"><div class="label">Por día</div><div class="value" id="perDay">-</div></div>
+          <div class="stat"><div class="label">Por mes</div><div class="value" id="perMonth">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="apy-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>Intereses para cada plazo</h2>
+    <div class="card table-wrap">
+      <table class="result-table">
+        <thead><tr><th>Plazo</th><th class="num">Si se quedan</th><th class="num">Si se retiran</th></tr></thead>
+        <tbody id="period-rows"></tbody>
+      </table>
+      <p class="section-note">Un mes es 1/12 de año y un día es 1/365. En plazos cortos las dos columnas casi coinciden; con los años se separan, porque los intereses que se quedan también generan intereses.</p>
+    </div>
+
+    <h2>Cómo se calculan los intereses</h2>
+    <div class="grid">
+      <div class="card prose"><h3>El APY ya incluye la capitalización</h3><p>El APY es cuánto crece un saldo en un año si dejas los intereses. Para cualquier plazo <em>t</em> en años: <span class="formula">intereses = monto × ((1 + APY)<sup>t</sup> − 1)</span>. Una semana es t = 7 ÷ 365.</p></div>
+      <div class="card prose"><h3>Si retiras los intereses</h3><p>Si la cuenta paga intereses de forma continua y los sacas apenas llegan, tu saldo no crece y ganas la tasa de fondo: <span class="formula">intereses = monto × ln(1 + APY) × t</span>. Con 7% APY esa tasa es 6.77% al año.</p></div>
+      <div class="card prose"><h3>¿Por qué no APY ÷ 365?</h3><p>Dividir el APY entre 365 es un atajo común, pero cuenta la capitalización dos veces y exagera un poco el interés diario. Con 10,000 al 7% da 1.92 por día; la cifra exacta es 1.85.</p></div>
+      <div class="card prose"><h3>APY o TEA frente a TNA</h3><p>La TNA (o APR) es una tasa nominal antes de capitalizar. <span class="formula">APY = (1 + TNA ÷ n)<sup>n</sup> − 1</span> con n capitalizaciones al año, o e<sup>TNA</sup> − 1 si es continua. Elige "TNA" arriba para convertir.</p></div>
+    </div>
+
+    <h2>Antes de contar con la cifra</h2>
+    <div class="card prose">
+      <p><strong>Tasas variables.</strong> Las cuentas de ahorro, los fondos del mercado de dinero y los rendimientos en cripto cambian su tasa, a veces sin aviso. La calculadora supone que la tasa no cambia durante el plazo.</p>
+      <p><strong>Impuestos.</strong> Los intereses suelen pagar impuestos. Multiplica el resultado por (1 − tu tasa de impuesto) para saber lo que te queda.</p>
+      <p><strong>Inflación y riesgo.</strong> Un 7% en una moneda o un token que pierde valor puede hacerte perder dinero. Los depósitos bancarios pueden tener seguro; los fondos, aplicaciones y productos cripto muchas veces no.</p>
+      <p>¿Tienes deudas? Una tarjeta al 24% anual cuesta mucho más de lo que rinde cualquier ahorro. Compara con la <a href="../../es/deudas/">calculadora para pagar deudas</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Todas las calculadoras">
+        
+        
+        <div><h4>Dinero y deudas</h4><ul><li><a href="../../es/deudas/">Pagar deudas</a></li><li><a href="../../es/rendimiento-apy/">Intereses APY por plazo</a></li></ul></div>
+        <div><h4>Negocio y precios</h4><ul><li><a href="../../es/margen/">Margen y markup</a></li><li><a href="../../es/ganancias-negocio/">Ganancias de negocio</a></li></ul></div>
+        <div><h4>Trabajo y sueldo</h4><ul><li><a href="../../es/tarifa-freelance/">Tarifa freelance</a></li></ul></div>
+        
+      </nav>
+      <div class="footer-meta">
+        <span>SmartestCalculator, licencia MIT</span>
+        <span><a href="https://github.com/Codxel/datawise-calculators">Código en GitHub</a>, hecho por <a href="https://github.com/Codxel">Codxel</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../../src/savings/apy-ui.js"></script>
+</body>
+</html>

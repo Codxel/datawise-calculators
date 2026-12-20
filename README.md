@@ -36,12 +36,18 @@ The home page works as one **universal calculator**: type to filter every tool b
 | Data and statistics | [A/B test](https://codxel.github.io/datawise-calculators/ab-test/) | Significance (z-test, p-value, confidence interval) and sample size before a test |
 | | [Standard deviation](https://codxel.github.io/datawise-calculators/standard-deviation/) | Sample and population SD, variance, median, standard error, z-scores |
 | Money and debt | [Debt payoff](https://codxel.github.io/datawise-calculators/debt-payoff/) · [es](https://codxel.github.io/datawise-calculators/es/deudas/) | Debt-free date and interest with snowball, avalanche and minimum payments |
+| | [APY interest by period](https://codxel.github.io/datawise-calculators/apy/) · [es](https://codxel.github.io/datawise-calculators/es/rendimiento-apy/) | Interest per second, day, week, month or any length of time at an APY or APR, reinvested or withdrawn |
 | Business and pricing | [Margin and markup](https://codxel.github.io/datawise-calculators/margin/) · [es](https://codxel.github.io/datawise-calculators/es/margen/) | Price from cost and margin or markup, conversion table, break-even units |
 | | [Furniture job pricing](https://codxel.github.io/datawise-calculators/furniture/) | What to charge for a custom woodworking job |
+| | [Small business profit](https://codxel.github.io/datawise-calculators/business-profit/) · [es](https://codxel.github.io/datawise-calculators/es/ganancias-negocio/) | Monthly profit, margin, break-even and payback for 11 common businesses |
+| | [Coffee shop](https://codxel.github.io/datawise-calculators/coffee-shop-profit/), [food truck](https://codxel.github.io/datawise-calculators/food-truck-profit/), [laundromat](https://codxel.github.io/datawise-calculators/laundromat-profit/), [vending](https://codxel.github.io/datawise-calculators/vending-machine-profit/) | The same model with numbers and notes for each business |
 | Work and pay | [Freelance rate](https://codxel.github.io/datawise-calculators/freelance-rate/) · [es](https://codxel.github.io/datawise-calculators/es/tarifa-freelance/) | Hourly rate that covers taxes, costs, time off and platform fees; hourly to take-home pay |
 | Creators and sellers | [PayPal, eBay and Etsy fees](https://codxel.github.io/datawise-calculators/fees/) | Fees, profit and what to charge, with current US rates |
 | | [CPM](https://codxel.github.io/datawise-calculators/cpm/) | Spend, impressions or CPM from the other two, plus CPC and CTR |
 | | [YouTube earnings](https://codxel.github.io/datawise-calculators/youtube-earnings/) | Monthly and yearly ad revenue range by niche RPM, long-form and Shorts |
+| | [TikTok earnings](https://codxel.github.io/datawise-calculators/tiktok-earnings/) | Creator Rewards on qualified views, LIVE diamonds and brand deals |
+| | [Twitch earnings](https://codxel.github.io/datawise-calculators/twitch-earnings/) | Subs by tier and split, Prime, Bits and ads |
+| | [Kick earnings](https://codxel.github.io/datawise-calculators/kick-earnings/) | 95/5 subs, tips, Partner hourly pay, compared with Twitch |
 
 Prices and fee schedules that change over time carry a "checked on" date in their source file (`PRICES_CHECKED`, `FEES_CHECKED`).
 
@@ -105,10 +111,11 @@ A month-by-month simulation: interest at `APR ÷ 12`, minimums on every debt, th
 │   ├── pc/                  # hardware.js (data), bottleneck.js, psu.js, UIs
 │   ├── stats/               # normal.js, abtest.js, describe.js, UIs
 │   ├── debt/                # payoff.js, payoff-ui.js (English and Spanish)
-│   ├── business/            # margin.js, margin-ui.js (English and Spanish)
+│   ├── business/            # margin.js, profit.js (presets) and their UIs (English and Spanish)
+│   ├── savings/             # apy.js, apy-ui.js (English and Spanish)
 │   ├── work/                # rate.js, rate-ui.js (English and Spanish)
 │   ├── fees/                # fees.js, fees-ui.js
-│   ├── creator/             # cpm.js, cpm-ui.js, youtube-ui.js
+│   ├── creator/             # cpm.js, streams.js (TikTok, Twitch, Kick) and their UIs
 │   ├── furniture/           # pricing.js, ui.js
 │   ├── home/readout.js      # Live LLM readout on the home page
 │   └── shared/dom.js        # Escaping, number/money formatting, form binding

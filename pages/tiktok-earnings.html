@@ -1,0 +1,45 @@
+<!--meta {
+ "title": "TikTok money calculator: Creator Rewards, LIVE gifts and brand deals | SmartestCalculator",
+ "description": "Estimate how much you earn on TikTok per month from Creator Rewards Program views, LIVE gift diamonds and sponsored posts, with 2026 rates you can change. Formulas and assumptions explained.",
+ "ogTitle": "TikTok earnings calculator",
+ "ogDescription": "Monthly TikTok income from Creator Rewards views, LIVE diamonds and brand deals.",
+ "scripts": ["src/creator/streams-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">Creator Rewards, LIVE gifts and brand deals · 2026 creator reports</span>
+      <h1>How much does TikTok <span class="grad">pay for your views?</span></h1>
+      <p class="lead">Enter your monthly views on videos longer than one minute, your LIVE diamonds and any sponsored posts. You get a low-to-high monthly range, with every rate visible and editable.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="tiktok-form" aria-label="Your TikTok account">
+        <div class="grid">
+          <div class="field"><label for="views">Views per month on videos over 1 minute</label><input id="views" type="number" min="0" step="10000" value="1000000"><span class="hint">Shorter videos don't earn Creator Rewards</span></div>
+          <div class="field"><label for="qualifiedPct">Share of those views that qualify (%)</label><input id="qualifiedPct" type="number" min="0" max="100" step="1" value="70"><span class="hint">An estimate; TikTok Studio shows your real qualified views</span></div>
+          <div class="field"><label for="rpmLow">RPM low ($ per 1,000 qualified views)</label><input id="rpmLow" type="number" min="0" step="0.05"></div>
+          <div class="field"><label for="rpmHigh">RPM high ($)</label><input id="rpmHigh" type="number" min="0" step="0.05"></div>
+          <div class="field"><label for="diamonds">LIVE diamonds per month</label><input id="diamonds" type="number" min="0" step="1000" value="20000"><span class="hint">About 200 diamonds = $1</span></div>
+          <div class="field"><label for="sponsoredPosts">Sponsored posts per month</label><input id="sponsoredPosts" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label for="postPrice">Price per sponsored post ($)</label><input id="postPrice" type="number" min="0" step="10" value="300"></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Earnings">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Per month</div><div class="value" id="monthly">-</div></div>
+          <div class="stat"><div class="label">Per year</div><div class="value" id="yearly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="tt-rows"></tbody></table>
+        <p class="section-note">To join the Creator Rewards Program you need to be 18 or older, in an eligible country, with at least 10,000 followers and 100,000 video views in the last 30 days.</p>
+      </section>
+    </div>
+
+    <h2>How it is estimated</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Qualified views only</h3><p>Creator Rewards pays only for views from the For You feed, watched for more than 5 seconds, on original videos over one minute. Repeat views and paid views don't count, and the first 1,000 views of each video are left out.</p></div>
+      <div class="card prose"><h3>RPM</h3><p>Creators report roughly $0.40 to $1.00 per 1,000 qualified views. <span class="formula">earnings = qualified views ÷ 1,000 × RPM</span>. US, UK and other high-ad-spend audiences pay more; TikTok does not publish its rates.</p></div>
+      <div class="card prose"><h3>LIVE gifts</h3><p>Viewers buy coins (about $0.01 each) and send gifts; you receive diamonds worth about half of what they spent, around $0.005 each, cashed out through TikTok.</p></div>
+      <div class="card prose"><h3>Brand deals pay more</h3><p>For most mid-size accounts, one sponsored video can earn more than a month of Creator Rewards. Price it per 1,000 views with the <a href="{{root}}cpm/">CPM calculator</a>.</p></div>
+    </div>
+    <div class="card prose" style="margin-top:20px">
+      <p>Compare platforms: <a href="{{root}}youtube-earnings/">YouTube</a>, <a href="{{root}}twitch-earnings/">Twitch</a> and <a href="{{root}}kick-earnings/">Kick</a> earnings calculators.</p>
+    </div>

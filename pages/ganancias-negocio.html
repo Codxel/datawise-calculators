@@ -1,0 +1,78 @@
+<!--meta {
+ "title": "Calculadora de ganancias de un negocio: cafetería, restaurante, tienda y más | SmartestCalculator",
+ "description": "Calcula cuánto gana un negocio al mes y al año: elige cafetería, restaurante, panadería, lavandería, peluquería, tienda de barrio o food truck, ajusta ventas y costos, y mira ganancia, margen, punto de equilibrio y recuperación.",
+ "ogTitle": "¿Cuánto gana un negocio?",
+ "ogDescription": "Ganancia mensual, margen, punto de equilibrio y recuperación de la inversión para 11 negocios comunes.",
+ "scripts": [
+  "src/business/profit-ui.js"
+ ]
+} -->
+    <section class="hero">
+      <span class="eyebrow">11 negocios comunes, todos los números editables</span>
+      <h1>¿Cuánto gana <span class="grad">de verdad un negocio?</span></h1>
+      <p class="lead">Elige un tipo de negocio para cargar números de ejemplo y cámbialos por los tuyos. Verás la ganancia del mes, el margen, cuánto ganas por hora, las ventas que necesitas para no perder y en cuánto tiempo recuperas la inversión.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="biz-form" data-preset="coffee" aria-label="Tu negocio">
+        <div class="grid">
+          <div class="field"><label for="bizType">Tipo de negocio</label><select id="bizType"></select></div>
+          <div class="field"><label for="volume" id="volume-label">Clientes por día</label><input id="volume" type="number" min="0" step="1"></div>
+          <div class="field"><label for="ticket" id="ticket-label">Ticket promedio</label><input id="ticket" type="number" min="0" step="0.01"></div>
+          <div class="field"><label for="days">Días abiertos al mes</label><input id="days" type="number" min="0" step="1"></div>
+          <div class="field"><label for="cogsPct">Costo de mercadería e insumos (% de ventas)</label><input id="cogsPct" type="number" min="0" step="0.1"><span class="hint">Ingredientes, productos, detergente, químicos</span></div>
+          <div class="field"><label for="commissionPct">Comisiones y regalías (% de ventas)</label><input id="commissionPct" type="number" min="0" step="0.1"><span class="hint">Comisión del local, de estilistas, apps de delivery, franquicia</span></div>
+          <div class="field"><label for="cardPct">Comisiones de tarjeta y cobro (% de ventas)</label><input id="cardPct" type="number" min="0" step="0.1"></div>
+          <div class="field"><label for="staffHours">Horas de personal por día (todos)</label><input id="staffHours" type="number" min="0" step="1"><span class="hint">Horas pagadas en total, sin contar las tuyas</span></div>
+          <div class="field"><label for="wage">Sueldo por hora con cargas sociales</label><input id="wage" type="number" min="0" step="0.5"></div>
+          <div class="field"><label for="rent">Alquiler al mes</label><input id="rent" type="number" min="0" step="50"><span class="hint">O estacionamiento y cocina para un carrito</span></div>
+          <div class="field"><label for="otherFixed">Otros costos fijos al mes</label><input id="otherFixed" type="number" min="0" step="50"><span class="hint">Luz, agua, gas, seguros, cuotas de préstamo, sistema, publicidad, reparaciones</span></div>
+          <div class="field"><label for="startup">Inversión inicial</label><input id="startup" type="number" min="0" step="1000"><span class="hint">Equipos, obras, primer inventario</span></div>
+          <div class="field"><label for="ownerHours">Tus horas por semana</label><input id="ownerHours" type="number" min="0" step="1"></div>
+          <div class="field"><label for="taxPct">Impuesto sobre la ganancia (%)</label><input id="taxPct" type="number" min="0" step="0.5" value="0"><span class="hint">Opcional; con 0 ves la ganancia antes de impuestos</span></div>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Ganancia al mes">
+        <p class="verdict" id="biz-verdict"></p>
+        <div class="stats">
+          <div class="stat primary"><div class="label">Ganancia al mes</div><div class="value" id="profit">-</div></div>
+          <div class="stat"><div class="label">Ventas al mes</div><div class="value" id="revenue">-</div></div>
+          <div class="stat"><div class="label">Margen de ganancia</div><div class="value" id="margin">-</div></div>
+          <div class="stat"><div class="label">Ganas por hora</div><div class="value" id="hourly">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="biz-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>¿Y si cambian las ventas?</h2>
+    <div class="card table-wrap">
+      <table class="result-table" aria-label="Ganancia con distintos niveles de venta">
+        <thead><tr><th>Escenario</th><th class="num">Ventas por día</th><th class="num">Ingresos</th><th class="num">Ganancia</th><th class="num">Margen</th></tr></thead>
+        <tbody id="sens-rows"></tbody>
+      </table>
+      <p class="section-note">El alquiler, los sueldos y otros costos fijos no cambian cuando suben o bajan las ventas, por eso la ganancia se mueve mucho más que las ventas.</p>
+    </div>
+
+    <p class="section-note">Los números de ejemplo están en dólares de un negocio en EE.UU. Cámbialos por tus precios, tu alquiler y tus sueldos en tu moneda: la cuenta funciona igual en cualquier moneda.</p>
+
+    <h2>Cómo se calcula la ganancia</h2>
+    <div class="formulas">
+      <div class="formula-line"><span class="what">Ventas del mes</span><span class="eq">ventas por día × ticket promedio × días abiertos</span></div>
+      <div class="formula-line"><span class="what">Costos variables</span><span class="eq">ventas × (mercadería % + comisiones % + tarjeta %)</span></div>
+      <div class="formula-line"><span class="what">Sueldos</span><span class="eq">horas de personal por día × sueldo por hora × días abiertos</span></div>
+      <div class="formula-line"><span class="what">Ganancia</span><span class="eq">ventas − costos variables − sueldos − alquiler − otros fijos</span></div>
+      <div class="formula-line"><span class="what">Ventas por día para no perder</span><span class="eq">(sueldos + alquiler + otros fijos) ÷ (días × ticket × (1 − % variable))</span></div>
+    </div>
+    <p class="method-note">La ganancia es antes de tu propio sueldo y antes de impuestos. Si trabajas en el negocio, compara lo que "ganas por hora" con lo que ganarías como empleado.</p>
+
+    <h2>Errores comunes al calcular</h2>
+    <div class="grid">
+      <div class="card prose"><h3>Contar días que no vendes</h3><p>Pon solo los días que realmente abres. Un feriado largo o una temporada de lluvia cambian mucho el mes.</p></div>
+      <div class="card prose"><h3>Olvidar tu sueldo</h3><p>Si atiendes tú, esa ganancia es en gran parte tu sueldo. Un negocio que paga menos que un empleo no es un buen negocio, aunque "gane".</p></div>
+      <div class="card prose"><h3>Margen bruto no es ganancia</h3><p>Vender al doble del costo no deja 50% de ganancia: falta pagar alquiler, sueldos y servicios. Mira la tabla de arriba para ver cuánto se va en cada cosa.</p></div>
+      <div class="card prose"><h3>Ventas optimistas</h3><p>Usa la tabla "¿Y si cambian las ventas?". Con 20% menos de clientes, muchos negocios pasan de ganar a perder.</p></div>
+    </div>
+
+    <div class="card prose" style="margin-top:20px">
+      <p>¿Vas a poner precios? La <a href="{{root}}es/margen/">calculadora de margen y markup</a> convierte un costo en precio de venta.</p>
+    </div>

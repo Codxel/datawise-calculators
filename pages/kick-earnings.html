@@ -1,0 +1,55 @@
+<!--meta {
+ "title": "Kick money calculator: subs, tips and Partner Program pay | SmartestCalculator",
+ "description": "Estimate how much a Kick streamer makes per month from subscriptions at the 95/5 split, tips and the Kick Partner Program hourly incentive, and compare the same subs on Twitch. Formulas and assumptions explained.",
+ "ogTitle": "Kick earnings calculator",
+ "ogDescription": "Monthly Kick income from subs, tips and Partner pay, compared with Twitch.",
+ "scripts": ["src/creator/streams-ui.js"]
+} -->
+    <section class="hero">
+      <span class="eyebrow">95/5 subs, tips and Partner hourly pay · compared with Twitch</span>
+      <h1>How much does a Kick streamer <span class="grad">make a month?</span></h1>
+      <p class="lead">Enter your subscribers, tips and streaming hours. See what Kick pays at its 95% creator share, and what the same subscribers would earn on Twitch.</p>
+    </section>
+
+    <div class="calc-layout">
+      <form class="card" id="kick-form" aria-label="Your channel">
+        <div class="grid">
+          <div class="field"><label for="subs">Subscribers per month (paid and gifted)</label><input id="subs" type="number" min="0" step="1" value="100"></div>
+          <div class="field"><label for="subPrice">Price per sub ($)</label><input id="subPrice" type="number" min="0" step="0.01"></div>
+          <div class="field"><label for="subShare">Your share of subs (%)</label><input id="subShare" type="number" min="0" max="100" step="1"></div>
+          <div class="field"><label for="tips">Tips per month ($)</label><input id="tips" type="number" min="0" step="10" value="200"></div>
+          <div class="field"><label for="tipFeePct">Payment processing on tips (%)</label><input id="tipFeePct" type="number" min="0" step="0.5"></div>
+          <div class="field"><label for="hours">Hours streamed per month</label><input id="hours" type="number" min="0" step="1" value="80"></div>
+          <div class="field"><label for="partnerHourly">Partner hourly pay ($)</label><input id="partnerHourly" type="number" min="0" step="1"><span class="hint">Reported to start near $16 and rise with viewers and chat activity</span></div>
+          <label class="check"><input id="partner" type="checkbox"> I'm in the Kick Partner Program</label>
+        </div>
+      </form>
+      <section class="card" aria-live="polite" aria-label="Earnings">
+        <div class="stats">
+          <div class="stat primary"><div class="label">Per month</div><div class="value" id="monthly">-</div></div>
+          <div class="stat"><div class="label">Per year</div><div class="value" id="yearly">-</div></div>
+          <div class="stat"><div class="label">From subs</div><div class="value" id="subsOut">-</div></div>
+        </div>
+        <table class="breakdown" style="margin-top:16px"><tbody id="kick-rows"></tbody></table>
+      </section>
+    </div>
+
+    <h2>The same subscribers on Kick and Twitch</h2>
+    <div class="card table-wrap">
+      <table class="result-table">
+        <thead><tr><th>Platform and split</th><th class="num">You get per sub</th><th class="num">Per month</th></tr></thead>
+        <tbody id="compare-rows"></tbody>
+      </table>
+      <p class="section-note">Twitch Tier 1 price is $4.99 in the US. Subscriber counts often drop after a move, so compare with the audience you expect to keep, not the one you have.</p>
+    </div>
+
+    <h2>How it is estimated</h2>
+    <div class="grid">
+      <div class="card prose"><h3>95/5 subscriptions</h3><p>Kick lets streamers keep 95% of subscription revenue. <span class="formula">subs × price × 95%</span>. Purchases made inside phone apps can lose part of that to app store fees.</p></div>
+      <div class="card prose"><h3>Partner Program</h3><p>Kick Partners need about 75 average viewers and regular hours, and get an hourly incentive that depends on viewers and chat activity. Reported rates start around $16 an hour; Kick does not publish a fixed table, and it pays less for simulcast streams.</p></div>
+      <div class="card prose"><h3>Tips</h3><p>Tips through outside services keep most of the amount, minus a payment fee of roughly 2% to 3%.</p></div>
+      <div class="card prose"><h3>Ads</h3><p>Kick's ad revenue sharing is small and changes often, so it is left out. Add it to tips if you receive it.</p></div>
+    </div>
+    <div class="card prose" style="margin-top:20px">
+      <p>Also: <a href="{{root}}twitch-earnings/">Twitch</a>, <a href="{{root}}youtube-earnings/">YouTube</a> and <a href="{{root}}tiktok-earnings/">TikTok</a> earnings calculators.</p>
+    </div>

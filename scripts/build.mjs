@@ -8,7 +8,7 @@ import { SITE, CATEGORIES, TOOLS, toolById } from '../src/site/registry.js';
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const check = process.argv.includes('--check');
-const TODAY = '2026-12-14';
+const TODAY = '2026-12-20';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
