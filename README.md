@@ -2,7 +2,7 @@
 
 # SmartestCalculator
 
-**A universal calculator: 16 open-source browser tools with the math shown, plus a search box that also does arithmetic.**
+**A universal calculator: 22 open-source browser tools with the math shown, plus a search box that also does arithmetic.**
 
 [![CI](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f6b52.svg)](LICENSE)
