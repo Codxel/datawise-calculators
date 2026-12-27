@@ -8,8 +8,8 @@ export const SITE = {
   name: 'SmartestCalculator',
   short: 'SmartestCalculator',
   mark: 'SC',
-  url: 'https://codxel.github.io/datawise-calculators/',
-  repo: 'https://github.com/Codxel/datawise-calculators',
+  url: 'https://codxel.github.io/smartest-calculator/',
+  repo: 'https://github.com/Codxel/smartest-calculator',
   author: 'Codxel',
   authorUrl: 'https://github.com/Codxel',
 };
