@@ -4,16 +4,16 @@
 
 **A universal calculator: 22 open-source browser tools with the math shown, plus a search box that also does arithmetic.**
 
-[![CI](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/Codxel/datawise-calculators/actions/workflows/ci.yml)
+[![CI](https://github.com/Codxel/smartest-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/Codxel/smartest-calculator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f6b52.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-0ea5a4.svg)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-ES%20modules-f7df1e.svg)
 
-[**Live demo**](https://codxel.github.io/datawise-calculators/) ·
-[AI API cost](https://codxel.github.io/datawise-calculators/ai-cost/) ·
-[Local LLM planner](https://codxel.github.io/datawise-calculators/llm/) ·
-[Debt payoff](https://codxel.github.io/datawise-calculators/debt-payoff/) ·
-[En español](https://codxel.github.io/datawise-calculators/es/)
+[**Live demo**](https://codxel.github.io/smartest-calculator/) ·
+[AI API cost](https://codxel.github.io/smartest-calculator/ai-cost/) ·
+[Local LLM planner](https://codxel.github.io/smartest-calculator/llm/) ·
+[Debt payoff](https://codxel.github.io/smartest-calculator/debt-payoff/) ·
+[En español](https://codxel.github.io/smartest-calculator/es/)
 
 </div>
 
@@ -29,25 +29,25 @@ The home page works as one **universal calculator**: type to filter every tool b
 
 | Category | Tool | What it answers |
 | --- | --- | --- |
-| AI and hardware | [Local LLM planner](https://codxel.github.io/datawise-calculators/llm/) | Which open model runs on this machine, how fast, and with what runner settings |
-| | [AI API cost and token counter](https://codxel.github.io/datawise-calculators/ai-cost/) | Monthly cost of 13 Claude, GPT, Gemini and DeepSeek models for a workload, and when a local GPU pays back |
-| | [CPU/GPU bottleneck](https://codxel.github.io/datawise-calculators/bottleneck/) | Which part limits games at 1080p, 1440p and 4K, and the smallest upgrade that balances it |
-| | [Power supply (PSU)](https://codxel.github.io/datawise-calculators/psu/) | PSU wattage with headroom, plus monthly electricity cost |
-| Data and statistics | [A/B test](https://codxel.github.io/datawise-calculators/ab-test/) | Significance (z-test, p-value, confidence interval) and sample size before a test |
-| | [Standard deviation](https://codxel.github.io/datawise-calculators/standard-deviation/) | Sample and population SD, variance, median, standard error, z-scores |
-| Money and debt | [Debt payoff](https://codxel.github.io/datawise-calculators/debt-payoff/) · [es](https://codxel.github.io/datawise-calculators/es/deudas/) | Debt-free date and interest with snowball, avalanche and minimum payments |
-| | [APY interest by period](https://codxel.github.io/datawise-calculators/apy/) · [es](https://codxel.github.io/datawise-calculators/es/rendimiento-apy/) | Interest per second, day, week, month or any length of time at an APY or APR, reinvested or withdrawn |
-| Business and pricing | [Margin and markup](https://codxel.github.io/datawise-calculators/margin/) · [es](https://codxel.github.io/datawise-calculators/es/margen/) | Price from cost and margin or markup, conversion table, break-even units |
-| | [Furniture job pricing](https://codxel.github.io/datawise-calculators/furniture/) | What to charge for a custom woodworking job |
-| | [Small business profit](https://codxel.github.io/datawise-calculators/business-profit/) · [es](https://codxel.github.io/datawise-calculators/es/ganancias-negocio/) | Monthly profit, margin, break-even and payback for 11 common businesses |
-| | [Coffee shop](https://codxel.github.io/datawise-calculators/coffee-shop-profit/), [food truck](https://codxel.github.io/datawise-calculators/food-truck-profit/), [laundromat](https://codxel.github.io/datawise-calculators/laundromat-profit/), [vending](https://codxel.github.io/datawise-calculators/vending-machine-profit/) | The same model with numbers and notes for each business |
-| Work and pay | [Freelance rate](https://codxel.github.io/datawise-calculators/freelance-rate/) · [es](https://codxel.github.io/datawise-calculators/es/tarifa-freelance/) | Hourly rate that covers taxes, costs, time off and platform fees; hourly to take-home pay |
-| Creators and sellers | [PayPal, eBay and Etsy fees](https://codxel.github.io/datawise-calculators/fees/) | Fees, profit and what to charge, with current US rates |
-| | [CPM](https://codxel.github.io/datawise-calculators/cpm/) | Spend, impressions or CPM from the other two, plus CPC and CTR |
-| | [YouTube earnings](https://codxel.github.io/datawise-calculators/youtube-earnings/) | Monthly and yearly ad revenue range by niche RPM, long-form and Shorts |
-| | [TikTok earnings](https://codxel.github.io/datawise-calculators/tiktok-earnings/) | Creator Rewards on qualified views, LIVE diamonds and brand deals |
-| | [Twitch earnings](https://codxel.github.io/datawise-calculators/twitch-earnings/) | Subs by tier and split, Prime, Bits and ads |
-| | [Kick earnings](https://codxel.github.io/datawise-calculators/kick-earnings/) | 95/5 subs, tips, Partner hourly pay, compared with Twitch |
+| AI and hardware | [Local LLM planner](https://codxel.github.io/smartest-calculator/llm/) | Which open model runs on this machine, how fast, and with what runner settings |
+| | [AI API cost and token counter](https://codxel.github.io/smartest-calculator/ai-cost/) | Monthly cost of 13 Claude, GPT, Gemini and DeepSeek models for a workload, and when a local GPU pays back |
+| | [CPU/GPU bottleneck](https://codxel.github.io/smartest-calculator/bottleneck/) | Which part limits games at 1080p, 1440p and 4K, and the smallest upgrade that balances it |
+| | [Power supply (PSU)](https://codxel.github.io/smartest-calculator/psu/) | PSU wattage with headroom, plus monthly electricity cost |
+| Data and statistics | [A/B test](https://codxel.github.io/smartest-calculator/ab-test/) | Significance (z-test, p-value, confidence interval) and sample size before a test |
+| | [Standard deviation](https://codxel.github.io/smartest-calculator/standard-deviation/) | Sample and population SD, variance, median, standard error, z-scores |
+| Money and debt | [Debt payoff](https://codxel.github.io/smartest-calculator/debt-payoff/) · [es](https://codxel.github.io/smartest-calculator/es/deudas/) | Debt-free date and interest with snowball, avalanche and minimum payments |
+| | [APY interest by period](https://codxel.github.io/smartest-calculator/apy/) · [es](https://codxel.github.io/smartest-calculator/es/rendimiento-apy/) | Interest per second, day, week, month or any length of time at an APY or APR, reinvested or withdrawn |
+| Business and pricing | [Margin and markup](https://codxel.github.io/smartest-calculator/margin/) · [es](https://codxel.github.io/smartest-calculator/es/margen/) | Price from cost and margin or markup, conversion table, break-even units |
+| | [Furniture job pricing](https://codxel.github.io/smartest-calculator/furniture/) | What to charge for a custom woodworking job |
+| | [Small business profit](https://codxel.github.io/smartest-calculator/business-profit/) · [es](https://codxel.github.io/smartest-calculator/es/ganancias-negocio/) | Monthly profit, margin, break-even and payback for 11 common businesses |
+| | [Coffee shop](https://codxel.github.io/smartest-calculator/coffee-shop-profit/), [food truck](https://codxel.github.io/smartest-calculator/food-truck-profit/), [laundromat](https://codxel.github.io/smartest-calculator/laundromat-profit/), [vending](https://codxel.github.io/smartest-calculator/vending-machine-profit/) | The same model with numbers and notes for each business |
+| Work and pay | [Freelance rate](https://codxel.github.io/smartest-calculator/freelance-rate/) · [es](https://codxel.github.io/smartest-calculator/es/tarifa-freelance/) | Hourly rate that covers taxes, costs, time off and platform fees; hourly to take-home pay |
+| Creators and sellers | [PayPal, eBay and Etsy fees](https://codxel.github.io/smartest-calculator/fees/) | Fees, profit and what to charge, with current US rates |
+| | [CPM](https://codxel.github.io/smartest-calculator/cpm/) | Spend, impressions or CPM from the other two, plus CPC and CTR |
+| | [YouTube earnings](https://codxel.github.io/smartest-calculator/youtube-earnings/) | Monthly and yearly ad revenue range by niche RPM, long-form and Shorts |
+| | [TikTok earnings](https://codxel.github.io/smartest-calculator/tiktok-earnings/) | Creator Rewards on qualified views, LIVE diamonds and brand deals |
+| | [Twitch earnings](https://codxel.github.io/smartest-calculator/twitch-earnings/) | Subs by tier and split, Prime, Bits and ads |
+| | [Kick earnings](https://codxel.github.io/smartest-calculator/kick-earnings/) | 95/5 subs, tips, Partner hourly pay, compared with Twitch |
 
 Prices and fee schedules that change over time carry a "checked on" date in their source file (`PRICES_CHECKED`, `FEES_CHECKED`).
 
@@ -141,8 +141,8 @@ Logic and presentation are separated on purpose: every calculation module is pur
 Requirements: a modern browser. Node.js 20+ is only needed for tests.
 
 ```bash
-git clone https://github.com/Codxel/datawise-calculators.git
-cd datawise-calculators
+git clone https://github.com/Codxel/smartest-calculator.git
+cd smartest-calculator
 
 # Serve the static files (ES modules need http://, not file://)
 npm start              # same as: python3 -m http.server 8000
@@ -164,7 +164,7 @@ Add or edit entries in [`src/llm/catalog.js`](src/llm/catalog.js). Each model ne
 
 ## Deployment
 
-The site is plain static files. In **Settings → Pages**, choose *Deploy from a branch* with `main` and `/ (root)`. The site will be served at `https://codxel.github.io/datawise-calculators/`.
+The site is plain static files. In **Settings → Pages**, choose *Deploy from a branch* with `main` and `/ (root)`. The site will be served at `https://codxel.github.io/smartest-calculator/`.
 
 ## Roadmap
 
