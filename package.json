@@ -1,13 +1,13 @@
 {
-  "name": "datawise-calculators",
+  "name": "smartest-calculator",
   "version": "1.0.0",
   "description": "Free, open-source browser calculators with the math shown: AI cost, local LLM, PC hardware, A/B tests, statistics, debt, pricing, freelance rates, seller fees and creator earnings.",
   "type": "module",
   "private": true,
   "license": "MIT",
   "author": "Codxel (https://github.com/Codxel)",
-  "repository": { "type": "git", "url": "https://github.com/Codxel/datawise-calculators.git" },
-  "homepage": "https://codxel.github.io/datawise-calculators/",
+  "repository": { "type": "git", "url": "https://github.com/Codxel/smartest-calculator.git" },
+  "homepage": "https://codxel.github.io/smartest-calculator/",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "python3 -m http.server 8000",
